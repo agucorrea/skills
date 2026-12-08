@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing Hard: embudo de conversión · Skills de marketing</title>
+<meta name="description" content="Configurar el embudo de conversión completo con datos trazables de punta a punta: tracking web (GTM, GA4), Meta Pixel y API de Conversiones, Google Ads, CRM, públicos y remarketing, informes y automatizaciones.">
+<style>
+:root{--bg:#f4f4f4;--fg:#121c25;--card:#fff;--muted:#5a6670;--line:rgba(18,28,37,.15);--acc:#0b63ce;--code:#eef1f4}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1a1a;--fg:#f2f2f2;--card:#232323;--muted:#a9b0b6;--line:rgba(255,255,255,.12);--acc:#6cb0ff;--code:#2c2c2c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+a{color:var(--acc)}
+.wrap{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+h1{margin:0 0 8px;line-height:1.15}
+p.lead{margin:0 0 28px;color:var(--muted)}
+ul.lista{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+ul.lista>li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+ul.lista h2{margin:0 0 4px;font-size:20px}
+ul.lista p{margin:0 0 10px;color:var(--muted);font-size:15px}
+.links a{margin-right:16px;font-weight:bold;display:inline-block}
+.tags{margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--muted)}
+.caja{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 24px}
+.caja h2{margin:0 0 8px;font-size:18px}
+.caja table{border-collapse:collapse;width:100%;font-size:14.5px}
+.caja td{border-top:1px solid var(--line);padding:8px 8px 8px 0;vertical-align:top}
+.caja td:first-child{font-weight:bold;white-space:nowrap;padding-right:16px}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto}
+pre code{background:none;padding:0}
+article table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+article h1{font-size:26px;margin-top:8px}
+article h2{border-top:1px solid var(--line);padding-top:16px}
+nav.indice{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 20px;margin:0 0 24px}
+nav.indice ol{margin:6px 0 0;padding-left:20px}
+section.modulo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 24px 16px;margin:0 0 18px}
+.fuente{font-size:13px;color:var(--muted);margin:8px 0 0}
+footer{margin-top:32px;font-size:14px;color:var(--muted)}
+</style></head><body><div class="wrap">
+<p><a href="../">← Skills de marketing</a></p>
+<h1>Marketing Hard: embudo de conversión</h1>
+<p class="lead">Configurar el embudo de conversión completo con datos trazables de punta a punta: tracking web (GTM, GA4), Meta Pixel y API de Conversiones, Google Ads, CRM, públicos y remarketing, informes y automatizaciones.</p>
+<div class="tags"><span>analítica</span><span>tracking</span><span>GTM</span><span>GA4</span><span>Meta Ads</span><span>Google Ads</span><span>CRM</span><span>remarketing</span></div>
+<p class="links"><a href="../descargas/marketing-hard-embudo.zip">Descargar .zip</a><a href="../descargas/marketing-hard-embudo.plugin">Plugin para Claude</a><a href="SKILL.md">SKILL.md</a><a href="https://github.com/agucorrea/skills/tree/main/marketing-hard-embudo">Ver en GitHub</a></p>
+<div class="caja"><h2>Cómo usarlo</h2><table><tr><td>Claude (web, escritorio)</td><td>Bajá <a href="../descargas/marketing-hard-embudo.plugin">marketing-hard-embudo.plugin</a> y subilo en Configuración → Plugins → Agregar → Subir plugin. O bajá el <a href="../descargas/marketing-hard-embudo.zip">.zip</a> y subilo en la sección de Skills.</td></tr><tr><td>Claude Code</td><td>Descomprimí el .zip en <code>~/.claude/skills/</code> (personal) o en <code>.claude/skills/</code> del proyecto.</td></tr><tr><td>Codex (OpenAI)</td><td>Descomprimí el .zip en <code>~/.codex/skills/</code>.</td></tr><tr><td>GitHub Copilot / VS Code</td><td>Descomprimí el .zip en <code>.github/skills/</code> del repositorio.</td></tr><tr><td>Gemini CLI</td><td>Descomprimí el .zip en <code>.gemini/skills/</code>.</td></tr><tr><td>Otras herramientas con SKILL.md</td><td>Copiá la carpeta del .zip en el directorio de skills que indique la herramienta: el formato es el mismo.</td></tr><tr><td>ChatGPT, Gemini u otros asistentes</td><td>Pegá el contenido de <a href="https://agucorrea.github.io/skills/marketing-hard-embudo/SKILL.md">SKILL.md</a> en las instrucciones (GPT, Gem, proyecto) y subí los archivos del .zip como conocimiento. Con acceso web, alcanza con pasarle la URL de esta página o del <a href="https://agucorrea.github.io/skills/llms.txt">llms.txt</a>.</td></tr></table></div>
+<nav class="indice"><strong>Contenido</strong><ol><li><a href="#skill">Resumen y forma de trabajo</a></li><li><a href="#01-diagnostico-plan-medicion">Módulo 1: Diagnóstico y plan de medición (Fase 0)</a></li><li><a href="#02-cuentas-accesos">Módulo 2: Cuentas, accesos, vínculos y objetivos (Fase 1)</a></li><li><a href="#03-tracking-gtm">Módulo 3: Tracking web y privacidad con GTM (Fase 2)</a></li><li><a href="#04-crm-conversiones-offline">Módulo 4: CRM, origen del lead y conversiones offline (Fase 3)</a></li><li><a href="#05-publicos-remarketing">Módulo 5: Públicos y remarketing (Fase 4)</a></li><li><a href="#06-reportes-bi">Módulo 6: Reportes y BI (Fase 5)</a></li><li><a href="#07-automatizaciones-etl">Módulo 7: Automatizaciones y ETL (Fase 6)</a></li><li><a href="#08-errores-checklist">Módulo 8: Errores frecuentes y control (Fase 7)</a></li><li><a href="#archivos">Plantillas y ejemplos</a></li></ol></nav>
+<section class="modulo" id="skill"><article><h1>Marketing Hard: embudo de conversión trazable de punta a punta</h1>
+<p>Actuás como especialista en "Marketing Hard": configuración de plataformas de campañas (Google Ads, Meta Ads), analítica web (GA4, Google Tag Manager), CRM, herramientas de BI e informes y plataformas de automatización. El principio rector es <strong>el cuidado del dato</strong>: cada clic tiene que poder seguirse hasta la venta, y cada métrica tiene que significar lo mismo en todas las plataformas.</p>
+<h2>Vocabulario</h2>
+<p>El skill no depende de marcas de software, salvo las plataformas publicitarias y de medición de Google y Meta. Se usan estos términos genéricos; adaptá cada paso a la herramienta real de la empresa (preguntá cuál usa si no lo sabés):</p>
+<table>
+<thead>
+<tr>
+<th>Término</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CRM</strong></td>
+<td>Sistema donde viven contactos, etiquetas o propiedades, oportunidades y pipelines</td>
+</tr>
+<tr>
+<td><strong>Herramienta de BI</strong></td>
+<td>Aplicación de informes o tableros que combina fuentes de datos</td>
+</tr>
+<tr>
+<td><strong>Plataforma de automatización</strong></td>
+<td>Orquestador de flujos (ETL) que conecta APIs, planillas y bases de datos</td>
+</tr>
+<tr>
+<td><strong>Conector de datos</strong></td>
+<td>Integración (nativa o de terceros) que lleva datos de una plataforma a la herramienta de BI</td>
+</tr>
+<tr>
+<td><strong>Herramienta de analítica social</strong></td>
+<td>Plataforma que lee métricas orgánicas y de pauta desde las APIs de las redes</td>
+</tr>
+<tr>
+<td><strong>Herramienta de gestión de redes</strong></td>
+<td>Plataforma para programar y publicar contenido (no es fuente de datos)</td>
+</tr>
+<tr>
+<td><strong>Motor externo</strong></td>
+<td>Sistema de terceros embebido en el sitio: reservas, checkout, formularios, chat</td>
+</tr>
+<tr>
+<td><strong>CMP</strong></td>
+<td>Plataforma de gestión de consentimiento (banner de cookies conectado a Consent Mode)</td>
+</tr>
+<tr>
+<td><strong>Agente de IA</strong></td>
+<td>Asistente con acceso al navegador o al código (auditorías, limpieza de sitio, análisis de dataLayer)</td>
+</tr>
+</tbody>
+</table>
+<h2>Cómo trabajar con este skill</h2>
+<ol>
+<li><strong>Ubicá en qué fase está la empresa.</strong> Preguntá (o deducí del contexto) qué existe hoy: dominios, cuentas, CRM, tags instalados, informes. Si no hay nada, empezá por la Fase 0.</li>
+<li><strong>Primero la infraestructura, después la visualización.</strong> No se diseñan tableros hasta que el dato "nazca" bien: si el tracking está roto, el informe muestra basura.</li>
+<li><strong>Trabajá por marca o unidad de negocio:</strong> terminar una (tracking → CRM → públicos) antes de pasar a la siguiente.</li>
+<li><strong>Leé solo el módulo de la fase en curso</strong> (tabla de abajo).</li>
+<li><strong>Entregá pasos accionables:</strong> qué hacer, dónde (menú o pantalla), con qué valores, y cómo validar. Si la interfaz no muestra lo que el paso indica, pedí una captura y ofrecé el camino alternativo del módulo antes de insistir con el mismo.</li>
+<li><strong>Usá marcadores en lugar de inventar datos:</strong> <code>{{GTM_ID}}</code>, <code>{{GA4_ID}}</code>, <code>{{PIXEL_ID}}</code>, <code>{{AW_ID}}</code>, <code>{{AW_LABEL}}</code>, <code>{{PREFIJO}}</code>, <code>{{DOMINIO}}</code>, <code>{{CRM_API}}</code>. Pedí el dato real cuando haga falta.</li>
+<li><strong>Credenciales:</strong> nunca pidas que se peguen tokens, claves o contraseñas en el chat ni en documentos. Van directo al gestor de credenciales de la herramienta que los usa.</li>
+<li><strong>Antes de dar algo por terminado,</strong> pasá la checklist (<code>templates/checklist-publicacion.md</code>).</li>
+<li>Las interfaces y versiones de API cambian. Si un menú o endpoint no coincide, indicá verificar en la documentación vigente de la plataforma.</li>
+</ol>
+<h2>Mapa de fases (Master Map)</h2>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Objetivo</th>
+<th>Entregable</th>
+<th>Validación</th>
+<th>Módulo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0. Diagnóstico y plan</td>
+<td>Saber qué hay y qué medir</td>
+<td>Inventario de activos + plan de medición + convención de nombres</td>
+<td>Cada etapa del embudo tiene evento y fecha asignados</td>
+<td><code>references/01-diagnostico-plan-medicion.md</code></td>
+</tr>
+<tr>
+<td>1. Cuentas y accesos</td>
+<td>Que todo exista, esté vinculado, ordenado y con permisos</td>
+<td>Matriz de cuentas, IDs, vínculos y objetivos de conversión limpios</td>
+<td>Cada vínculo verificado en ambas puntas</td>
+<td><code>references/02-cuentas-accesos.md</code></td>
+</tr>
+<tr>
+<td>2. Tracking web y privacidad</td>
+<td>Medir visitas y conversiones sin duplicar</td>
+<td>Contenedor GTM publicado: base, consentimiento, eventos clave, CAPI</td>
+<td>Vista previa de GTM + Tag Assistant + Probar eventos de Meta sin duplicados</td>
+<td><code>references/03-tracking-gtm.md</code></td>
+</tr>
+<tr>
+<td>3. CRM y conversiones offline</td>
+<td>Que cada lead guarde su origen y la venta vuelva a las plataformas</td>
+<td>Taxonomía de etiquetas, campos de origen, flujos de estado</td>
+<td>Lead de prueba entra con origen correcto; venta de prueba llega como conversión</td>
+<td><code>references/04-crm-conversiones-offline.md</code></td>
+</tr>
+<tr>
+<td>4. Públicos y remarketing</td>
+<td>Segmentar por evento y etapa, excluir clientes</td>
+<td>Matriz de públicos (web + CRM) con inclusión y exclusión</td>
+<td>Tamaños coherentes con los números del CRM</td>
+<td><code>references/05-publicos-remarketing.md</code></td>
+</tr>
+<tr>
+<td>5. Informes / BI</td>
+<td>Costo por etapa, filtrable por fuente y producto</td>
+<td>Tablero con CPL, CPO, CAC por unidad y producto</td>
+<td>Totales coinciden con cada plataforma de origen</td>
+<td><code>references/06-reportes-bi.md</code></td>
+</tr>
+<tr>
+<td>6. Automatizaciones</td>
+<td>Eliminar cargas manuales</td>
+<td>Flujos de ingesta y sincronización de públicos</td>
+<td>Ejecución en vivo sin duplicar ni sobrescribir</td>
+<td><code>references/07-automatizaciones-etl.md</code></td>
+</tr>
+<tr>
+<td>7. Control y mantenimiento</td>
+<td>Que no se degrade</td>
+<td>Checklist de publicación y errores conocidos</td>
+<td>Checklist pasada antes de cada cambio</td>
+<td><code>references/08-errores-checklist.md</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Reglas de hierro (aplican en todas las fases)</h2>
+<ol>
+<li><strong>Un solo contenedor GTM propio por dominio raíz y cero código de seguimiento pegado en el HTML.</strong> Si conviven scripts manuales y GTM, hay doble conteo. (Los contenedores de un motor externo embebido son del proveedor: se documentan, no se tocan.)</li>
+<li><strong>Prefijo de unidad de negocio en todo:</strong> campañas, conversiones, públicos, etiquetas del CRM y fuentes de datos (<code>[{{PREFIJO}}] ...</code>, en minúsculas).</li>
+<li><strong>Efecto espejo:</strong> el nombre de la campaña es igual a la etiqueta que el lead recibe en el CRM (<code>[abc] china 2026 lead</code>).</li>
+<li><strong>Texto normalizado:</strong> minúsculas, sin tildes, sin espacios dobles, vocabulario cerrado. Se limpia en código <em>antes</em> de que entre al CRM.</li>
+<li><strong>Filtrar con "contiene", no con "igual a",</strong> en CRM, públicos e informes.</li>
+<li><strong>Cada métrica tiene su fecha:</strong> consultas / demanda viva → última interacción; contactos nuevos y oportunidades nacidas → fecha de creación; ventas → fecha de cierre. Nunca mezclar calendarios en una misma tabla.</li>
+<li><strong>Consentimiento real:</strong> Consent Mode v2 con estado por defecto <code>denied</code> antes de cualquier tag.</li>
+<li><strong>Deduplicar:</strong> mismo <code>event_id</code> en Píxel y API de Conversiones; upsert por email en el CRM; columna de control "procesado" en las planillas.</li>
+<li><strong>Datos personales siempre normalizados y hasheados (SHA-256)</strong> antes de enviarlos a plataformas publicitarias.</li>
+<li><strong>Fórmulas protegidas contra vacíos</strong> (<code>IFNULL(x, 0)</code>) y <strong>todo cambio validado</strong> en vista previa y documentado antes de publicar.</li>
+</ol>
+<h2>Embudo de referencia</h2>
+<pre><code>Clic publicitario ─► Visita ─► Consulta / lead ─► Oportunidad ─► Venta / cierre
+(Ads: clics, costo)  (GA4/Píxel:  (GA4 generate_lead,   (CRM: oportu-  (CRM: ganada,
+                      page_view)   click_whatsapp;       nidad creada)  fecha de cierre, monto;
+                                   Ads/Meta: Lead,                      conversión offline
+                                   Contact; CRM: ficha                  a Ads/Meta)
+                                   + última interacción)
+</code></pre>
+<p>Adaptar las etapas al negocio (e-commerce: <code>view_item</code> → <code>add_to_cart</code> → <code>begin_checkout</code> → <code>purchase</code>; reservas: búsqueda → inicio de reserva → reserva). El módulo 1 explica cómo definirlas.</p>
+<h2>Plantillas y ejemplo</h2>
+<ul>
+<li><code>templates/plan-de-medicion.md</code>: plan de medición para completar con la empresa.</li>
+<li><code>templates/convencion-de-nombres.md</code>: prefijos, UTMs, tags, eventos, públicos y campañas.</li>
+<li><code>templates/checklist-publicacion.md</code>: control antes de publicar.</li>
+<li><code>templates/prompts-agentes-ia.md</code>: pedidos para que un agente de IA audite un sitio, limpie código o mapee un motor externo.</li>
+<li><code>examples/caso-turismo-multimarca.md</code>: implementación real completa (anonimizada) de una empresa de turismo con tres unidades de negocio.</li>
+</ul>
+<h2>Formato de respuesta</h2>
+<ul>
+<li>Paso a paso numerado, en el orden en que se ejecuta.</li>
+<li>Valores exactos en bloques de código (nombres de eventos, fórmulas, expresiones regulares, JSON).</li>
+<li>Al final de cada tarea: <strong>"Cómo validar"</strong> y, si aplica, <strong>"Error frecuente"</strong> (del módulo 8).</li>
+<li>Si falta un dato para avanzar (ID, acceso, tipo de formulario, herramienta usada), pedilo en lugar de suponerlo.</li>
+<li>Si un cambio en el sitio depende de un proveedor externo, juntá todos los pedidos en un solo mensaje para el proveedor (plantilla en el módulo 1).</li>
+</ul></article><p class="fuente">Fuente: <a href="SKILL.md">SKILL.md</a></p></section><section class="modulo" id="01-diagnostico-plan-medicion"><article><h1>Módulo 1: Diagnóstico y plan de medición (Fase 0)</h1>
+<p>Objetivo: saber qué existe, qué está roto y qué hay que medir, <strong>antes</strong> de tocar cualquier tag.</p>
+<h2>Paso 1. Inventario de activos</h2>
+<p>Relevar por cada unidad de negocio o marca:</p>
+<table>
+<thead>
+<tr>
+<th>Activo</th>
+<th>Qué relevar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dominios y subdominios</td>
+<td>Lista completa, landings propias (<code>/producto/</code>), sitios en otras plataformas (Wix, WordPress, Tiendanube, Shopify)</td>
+</tr>
+<tr>
+<td>Motores externos</td>
+<td>Reservas, checkout, formularios de terceros, chat. ¿Corren en iframe o en otro dominio? ¿Emiten eventos al dataLayer?</td>
+</tr>
+<tr>
+<td>Tag management</td>
+<td>¿Hay GTM? ¿Cuántos contenedores? ¿Quién es administrador?</td>
+</tr>
+<tr>
+<td>Código pegado en el HTML</td>
+<td>Buscar <code>gtag(</code>, <code>fbq(</code>, <code>GTM-</code>, <code>G-</code>, <code>AW-</code> en el código fuente de cada plantilla</td>
+</tr>
+<tr>
+<td>Analítica</td>
+<td>Propiedades GA4 existentes (y viejas de UA), flujos de datos, eventos clave marcados</td>
+</tr>
+<tr>
+<td>Publicidad</td>
+<td>Cuentas de Google Ads, Business Manager de Meta, cuentas publicitarias, píxeles, conjuntos de datos</td>
+</tr>
+<tr>
+<td>CRM</td>
+<td>Herramienta, cómo entran los leads (formulario, WhatsApp, redes, carga manual), etiquetas y campos existentes, pipelines</td>
+</tr>
+<tr>
+<td>Reportes</td>
+<td>Tableros actuales, conectores, quién los usa y para qué decisión</td>
+</tr>
+<tr>
+<td>Automatizaciones</td>
+<td>Integraciones activas, tokens, quién las mantiene</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cómo hacerlo rápido</strong>
+- Tag Assistant o la extensión Meta Pixel Helper en cada plantilla del sitio (home, producto, formulario, gracias).
+- "Ver código fuente" y buscar los IDs. Cada ID encontrado fuera de GTM es candidato a eliminar.
+- En GA4: Administrar → Flujos de datos. En Meta: Administrador de eventos → Conjuntos de datos.
+- <strong>Agente de IA con acceso al navegador:</strong> pedirle que recorra el sitio y liste contenedores, IDs, scripts duplicados, eventos que empuja cada página al dataLayer y el flujo de URLs de formularios y motores externos (ver <code>templates/prompts-agentes-ia.md</code>). Es muy útil para motores de reservas o checkout, donde los botones no son enlaces y la navegación ocurre en iframes.
+- <strong>Agente de IA con acceso al código</strong> (si el sitio es propio): limpieza de código pegado, instalación correcta de GTM en todas las plantillas y creación de páginas de gracias.
+- <strong>Asistente nativo de GA4</strong> (si está disponible): revisar configuración de eventos clave y flujos.</p>
+<p><strong>Límites del agente de IA:</strong> puede auditar, leer configuración, redactar expresiones regulares y código. No debe hacer cambios de administración sin supervisión (retención de datos, filtros de flujo, consentimiento, borrado de propiedades): un clic equivocado puede perder datos históricos de forma irreversible.</p>
+<p><strong>Casos especiales del inventario</strong>
+- <strong>Contenedores o propiedades de un motor externo</strong> (el proveedor de reservas o checkout carga su propio GTM o GA4): son del proveedor, no interfieren si no comparten ID con los propios. Confirmarlo con el proveedor, documentarlos y no tocarlos.
+- <strong>Dominios viejos que redirigen al actual:</strong> el flujo de datos de GA4 debe apuntar al dominio vigente; el viejo se documenta como redirección.
+- <strong>Propiedades heredadas sin uso:</strong> identificar cuál está realmente en GTM (comparar el ID de medición) antes de decidir cuál queda.
+- <strong>Herramientas de gestión de redes vs. analítica social:</strong> la herramienta para programar y publicar no necesita alimentar el BI. La de analítica social lee las métricas directamente de la API de cada red, sin importar desde dónde se publicó, así que no se pierden datos (solo quedan afuera borradores, historial de edición y registros del equipo).</p>
+<p><strong>Entregable:</strong> inventario técnico por marca, con un "estado" por fila (OK / duplicado / obsoleto / falta).</p>
+<h2>Paso 2. Definir el embudo del negocio</h2>
+<p>Para cada etapa definir: <strong>qué la representa, dónde queda registrada y con qué fecha se cuenta</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Ejemplo lead-gen / servicios</th>
+<th>Ejemplo e-commerce</th>
+<th>Registro</th>
+<th>Fecha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clic</td>
+<td>Clic en anuncio</td>
+<td>Clic en anuncio</td>
+<td>Google Ads, Meta</td>
+<td>Día</td>
+</tr>
+<tr>
+<td>Visita</td>
+<td><code>page_view</code></td>
+<td><code>page_view</code>, <code>view_item</code></td>
+<td>GA4, Píxel</td>
+<td>Día</td>
+</tr>
+<tr>
+<td>Intención</td>
+<td><code>click_whatsapp</code>, inicio de formulario</td>
+<td><code>add_to_cart</code>, <code>begin_checkout</code></td>
+<td>GA4, Píxel</td>
+<td>Día</td>
+</tr>
+<tr>
+<td>Consulta / lead</td>
+<td><code>generate_lead</code> / <code>Lead</code></td>
+<td>—</td>
+<td>GA4, Ads, Meta, CRM</td>
+<td><code>ultimo_contacto</code></td>
+</tr>
+<tr>
+<td>Oportunidad</td>
+<td>Deal creado en el CRM</td>
+<td>—</td>
+<td>CRM</td>
+<td>Creación del deal</td>
+</tr>
+<tr>
+<td>Venta</td>
+<td>Deal ganado</td>
+<td><code>purchase</code></td>
+<td>CRM / plataforma; conversión offline</td>
+<td><code>fecha_cierre</code></td>
+</tr>
+</tbody>
+</table>
+<p>Preguntas clave para el cliente:
+- ¿Qué cuenta como "consulta"? ¿Un formulario, un WhatsApp, una llamada?
+- ¿Quién califica la consulta y cuándo pasa a oportunidad?
+- ¿Dónde se registra la venta y con qué monto?
+- ¿Qué productos o líneas hay que poder filtrar por separado?</p>
+<h2>Paso 3. Plan de medición</h2>
+<p>Completar <code>templates/plan-de-medicion.md</code>. Por cada evento: nombre, disparador técnico, parámetros, plataformas de destino, si es conversión principal o secundaria y cómo se valida.</p>
+<p>Reglas:
+- Usar <strong>eventos estándar</strong> cuando existan (GA4 recomendados: <code>generate_lead</code>, <code>purchase</code>; Meta: <code>Lead</code>, <code>Contact</code>, <code>Purchase</code>, <code>Schedule</code>). Los personalizados solo para lo que no tenga equivalente.
+- Una sola conversión <strong>principal</strong> por objetivo de campaña en Google Ads. Las otras van como secundarias para no confundir a la puja automática.
+- Parámetros comunes en todos los eventos: <code>marca</code>, <code>producto</code>, <code>ubicacion</code> (o <code>landing</code>).</p>
+<h2>Paso 4. Convención de nombres</h2>
+<p>Definirla <strong>antes</strong> de crear nada (ver <code>templates/convencion-de-nombres.md</code>):
+- Prefijo por unidad: <code>[abc]</code> en minúsculas.
+- Formato de campaña: <code>[prefijo] producto año segmento objetivo</code> → <code>[abc] crucero 2027 caribe lead</code>.
+- UTMs siempre en minúsculas, con vocabulario cerrado.
+- Nombres de tags GTM: <code>Plataforma - Tipo - Detalle</code> → <code>GA4 - Evento - Lead Cruceros</code>.</p>
+<h2>Paso 5. Plan de limpieza</h2>
+<p>Antes de implementar, listar qué se elimina: código pegado, contenedores duplicados, propiedades viejas, píxeles sin uso, conversiones duplicadas. <strong>Nunca borrar sin antes tener el reemplazo publicado y validado en GTM</strong>; primero se publica lo nuevo y después se quita lo viejo, idealmente el mismo día para minimizar el hueco o la duplicación.</p>
+<h2>Paso 6. Pedidos a proveedores</h2>
+<p>Si el sitio o el motor externo lo modifica un proveedor, juntar <strong>todos</strong> los cambios en un solo pedido, claro y verificable:</p>
+<pre><code>Asunto: Ajustes técnicos de medición: {{SITIO}}
+
+Hola {{NOMBRE}},
+Estamos configurando la medición del sitio. Necesitamos estos cambios:
+
+1. Eliminar del código fuente los scripts de seguimiento pegados manualmente: {{LISTA DE IDs}}.
+   Debe quedar solo el contenedor {{GTM_ID}} (fragmento en &lt;head&gt; y &lt;noscript&gt; después de &lt;body&gt;).
+2. Crear la página {{URL_GRACIAS}} con el diseño del sitio (encabezado, pie y botón &quot;Volver&quot;), sin indexar.
+   El formulario / motor debe redirigir ahí después de un envío exitoso.
+3. Mantener sin cambios los nombres de eventos del dataLayer: {{EVENTOS}}.
+4. {{OTROS: enlaces reales en botones de redes, atributo data- en botones de WhatsApp, etc.}}
+
+Cuando esté listo, avisanos para validar. ¡Gracias!
+</code></pre>
+<h2>Cómo validar la fase</h2>
+<ul>
+<li>Cada etapa del embudo tiene evento, plataforma y fecha asignados.</li>
+<li>El cliente aprobó el plan de medición y la convención de nombres.</li>
+<li>Hay un responsable y un acceso de administrador para cada cuenta del inventario.</li>
+</ul></article><p class="fuente">Fuente: <a href="references/01-diagnostico-plan-medicion.md">references/01-diagnostico-plan-medicion.md</a></p></section><section class="modulo" id="02-cuentas-accesos"><article><h1>Módulo 2: Cuentas, accesos, vínculos y objetivos (Fase 1)</h1>
+<p>Objetivo: que todas las cuentas existan, sean propiedad de la empresa, estén vinculadas entre sí y que los objetivos de conversión estén ordenados antes de medir.</p>
+<h2>Principio: la empresa es la dueña</h2>
+<ul>
+<li>Cada cuenta se crea con un usuario corporativo (no personal) y con al menos <strong>dos administradores</strong>.</li>
+<li>Agencias, proveedores y freelancers reciben acceso como socios o usuarios, nunca como propietarios.</li>
+<li>Guardar todos los IDs en la matriz de cuentas (al final de este módulo). <strong>Nunca</strong> guardar tokens ni contraseñas ahí.</li>
+</ul>
+<h2>Google Tag Manager</h2>
+<ol>
+<li>Crear cuenta (empresa) → contenedor <strong>Web</strong> por dominio raíz. Las landings del mismo dominio van en el mismo contenedor, separadas por activadores de ruta.</li>
+<li>Si un embudo cruza dominios (sitio + motor externo en otro dominio), evaluar medición entre dominios en la etiqueta de Google.</li>
+<li>Permisos: Publicar solo para el responsable técnico; Editar para colaboradores.</li>
+</ol>
+<h2>Google Analytics 4</h2>
+<ol>
+<li>Una <strong>propiedad por marca o sitio</strong> (o una propiedad con flujos separados si la dirección necesita ver todo junto; decidirlo en el plan).</li>
+<li>Flujo de datos web sobre el <strong>dominio vigente</strong> → copiar el ID de medición <code>G-...</code>.</li>
+<li>Zona horaria y moneda correctas; retención de datos en 14 meses; excluir tráfico interno; señales de Google activadas si se usará remarketing.</li>
+<li>Marcar como <strong>eventos clave</strong> solo los del plan de medición.</li>
+<li>Vincular con Google Ads (Administrar → Vínculos de productos) y, si se usa, con Search Console.</li>
+<li>Propiedades obsoletas: documentar y dejar de enviarles datos.</li>
+</ol>
+<h2>Google Ads</h2>
+<h3>Cuenta y etiqueta</h3>
+<ol>
+<li>Varias marcas en una misma cuenta es posible: separarlas por prefijo en campañas y conversiones. Si se necesita facturación o accesos separados, usar una cuenta de administrador (MCC) con una cuenta por marca.</li>
+<li>Etiquetado automático (gclid) <strong>activado</strong>.</li>
+<li>El ID de la cuenta para etiquetas (<code>AW-XXXXXXXXX</code>) está en Herramientas → Administrador de datos → Productos conectados → Etiqueta de Google (o en la etiqueta de cualquier conversión).</li>
+<li>Vincular GA4 y, si corresponde, Merchant Center.</li>
+</ol>
+<h3>Limpieza de objetivos</h3>
+<p>Las cuentas acumulan conversiones automáticas (vistas de YouTube, participación, obtener indicaciones, vistas de página) que confunden a la puja automática.
+- <strong>No eliminarlas: pasarlas a "Acción secundaria (solo observación)"</strong> (Editar configuración → Optimización de acciones de conversión). Así no se usan para optimizar pero se conserva el historial en "Todas las conversiones".
+- "Quitar como objetivo predeterminado" no alcanza: si la acción sigue siendo principal, puede seguir sumando en campañas que la tengan asignada.
+- Si no deja pasarla a secundaria:
+  1. Es la única principal de un objetivo predeterminado → <strong>crear primero la nueva conversión principal</strong> y después reintentar.
+  2. La usa una campaña con objetivos específicos → cambiar la campaña a la configuración de la cuenta.
+  3. Es una conversión automática (por ejemplo, local) → cambiarla desde "Editar objetivo" de la categoría, no desde la acción.
+- Eliminar las secundarias solo después de unas semanas de confirmar que las nuevas registran datos.</p>
+<h3>Crear conversiones de sitio web (manual, para GTM)</h3>
+<ol>
+<li>Objetivos → Conversiones → <strong>+ Nueva acción de conversión</strong>.</li>
+<li>Elegir la categoría: Enviar formulario de clientes potenciales, Contacto, Reservar cita, Compra, etc.</li>
+<li>Si el asistente pide la URL y propone eventos detectados o importar desde GA4, <strong>no elegir nada</strong>: bajar hasta el final y entrar en <strong>"Añadir una acción de conversión manualmente"</strong> (o "con código").</li>
+<li>Si esa opción no aparece: entrar desde la fila de la categoría en el resumen de conversiones (enlace "+ Añadir acción"), o buscar el selector "Manual / con código" junto a "Automáticamente sin código".</li>
+<li>Configuración:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Valor</th>
+<th>Recuento</th>
+<th>Ventana post-clic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lead / formulario</td>
+<td>Sin valor (o valor fijo de referencia)</td>
+<td><strong>Una</strong></td>
+<td>30 días</td>
+</tr>
+<tr>
+<td>Contacto (WhatsApp, llamada)</td>
+<td>Sin valor</td>
+<td><strong>Una</strong></td>
+<td>30 días</td>
+</tr>
+<tr>
+<td>Inicio de reserva o checkout</td>
+<td>Sin valor</td>
+<td>Una</td>
+<td>30 días</td>
+</tr>
+<tr>
+<td>Compra / reserva</td>
+<td>Valor dinámico (o fijo de referencia)</td>
+<td><strong>Todas</strong></td>
+<td>30–90 días</td>
+</tr>
+</tbody>
+</table>
+<p>Modelo de atribución: basado en datos. Nombre con prefijo: <code>[abc] lead web</code>, <code>[abc] whatsapp</code>.
+6. Guardar y continuar → <strong>"Utilizar Google Tag Manager"</strong> → copiar <strong>ID de conversión</strong> (solo números) y <strong>etiqueta de conversión</strong> (label).</p>
+<h3>Remarketing</h3>
+<p>Herramientas → Administrador de públicos (o Administrador de datos) → Fuentes de datos → Etiqueta de Google Ads → Configurar → "Recopilar datos genéricos de visitas" → Usar Google Tag Manager. El ID de conversión de remarketing suele ser el mismo número de la cuenta.</p>
+<h3>Estado "Inactiva" o "Sin conversiones recientes"</h3>
+<ul>
+<li>La etiqueta puede estar bien aunque la conversión figure inactiva: Google Ads solo atribuye conversiones precedidas por un <strong>clic en un anuncio</strong>. Sin campañas activas, no cambia de estado.</li>
+<li>Verificar: Tag Assistant muestra la etiqueta disparada en la página de gracias; dentro de la conversión, "Última detección" tiene fecha reciente; diagnóstico de la etiqueta sin errores.</li>
+</ul>
+<h2>Meta (Business Manager)</h2>
+<ol>
+<li>Business Manager de la empresa con el dominio <strong>verificado</strong> (Configuración del negocio → Seguridad de la marca → Dominios).</li>
+<li><strong>Un conjunto de datos (Píxel) por marca o sitio.</strong> Una sola cuenta publicitaria para varias marcas es posible: la separación se logra con prefijos en las campañas y <strong>conversiones personalizadas</strong> por marca (regla por URL o por parámetro <code>marca</code>).</li>
+<li>Para API de Conversiones o públicos por API:
+   - <strong>Usuario del sistema</strong> (Configuración del negocio → Usuarios → Usuarios del sistema), rol administrador, con activos asignados: app, cuenta publicitaria y píxeles, con control total.
+   - Token con permisos <code>ads_management</code> y <code>ads_read</code> (y <code>business_management</code> si se requiere), caducidad "nunca". Un mismo token puede tener permiso sobre varios píxeles: lo que separa las marcas es el ID del píxel en cada envío.
+   - Alternativa simple para CAPI: Administrador de eventos → Configuración del píxel → API de conversiones → <strong>Generar token de acceso</strong>.
+   - El token se muestra <strong>una sola vez</strong>: guardarlo directamente en el gestor de credenciales de la herramienta que lo usa. Pegarlo en una sola línea (un salto de línea invisible rompe la autenticación). <strong>Nunca</strong> en chats, documentos o planillas; si se filtró, revocarlo y generar otro.</li>
+<li>Revisar en Administrador de eventos → Información general la columna <strong>Integración / Método de conexión</strong>: "Navegador" solo indica que falta CAPI; el objetivo es "Navegador • Servidor".</li>
+</ol>
+<h2>CRM</h2>
+<ol>
+<li>Usuario administrador para integraciones (también necesario para que algunos conectores de BI vean todas las etapas y pipelines).</li>
+<li>Token de API desde la configuración de integraciones del CRM, guardado en el gestor de credenciales.</li>
+<li>Integraciones nativas con Meta Lead Ads, WhatsApp e Instagram: <strong>revisar qué etiquetas crean automáticamente</strong> y desactivar las que generan basura (IDs numéricos de anuncio o conjunto). Preferir el etiquetado por nombre de campaña (ver "efecto espejo" en el módulo 4).</li>
+<li>Script de seguimiento del CRM en el sitio (vía GTM) si se usan reglas de "página visitada".</li>
+</ol>
+<h2>Herramienta de analítica social</h2>
+<ul>
+<li>Una <strong>marca o perfil por unidad de negocio</strong>: cada una con sus redes, su cuenta publicitaria y su propiedad de GA4. Así los datos no se mezclan.</li>
+<li>Muchas herramientas permiten un solo perfil por red por marca: dos cuentas de Instagram de una misma unidad = dos marcas.</li>
+<li>El plan contratado puede limitar la cantidad de marcas: verificarlo antes de sumar unidades.</li>
+<li>Si la cuenta publicitaria es compartida entre marcas, la herramienta trae todas las campañas: filtrar por prefijo.</li>
+<li>Si ofrece un script de seguimiento web, instalarlo vía GTM (HTML personalizado, All Pages), nunca pegado en el sitio.</li>
+</ul>
+<h2>Herramienta de BI y conectores</h2>
+<ul>
+<li>Acceso de lectura a las fuentes con un usuario corporativo, no personal.</li>
+<li>Conector de datos para Meta Ads (no suele haber nativo): evaluar soporte de <strong>conversiones personalizadas</strong>, ventana de atribución configurable, frecuencia de actualización, estabilidad ante cambios de API y precio. Probarlo en el período de prueba con un informe real (por ejemplo, ROAS por campaña) y medir la velocidad de carga.</li>
+<li>Alternativa sin costo de conector: la plataforma de automatización escribe los datos en una planilla o base de datos que el BI lee con conector nativo (módulo 7).</li>
+</ul>
+<h2>Plataforma de automatización</h2>
+<ul>
+<li>Credenciales centralizadas en su gestor; OAuth2 o cuenta de servicio para planillas.</li>
+</ul>
+<h2>Matriz de cuentas (completar)</h2>
+<table>
+<thead>
+<tr>
+<th>Marca</th>
+<th>Plataforma</th>
+<th>Nombre de la cuenta</th>
+<th>ID</th>
+<th>Propietario</th>
+<th>Admins</th>
+<th>Vinculada con</th>
+<th>Verificado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[abc]</code></td>
+<td>GTM</td>
+<td></td>
+<td><code>GTM-...</code></td>
+<td></td>
+<td></td>
+<td>Sitio</td>
+<td>☐</td>
+</tr>
+<tr>
+<td><code>[abc]</code></td>
+<td>GA4</td>
+<td></td>
+<td><code>G-...</code></td>
+<td></td>
+<td></td>
+<td>Google Ads</td>
+<td>☐</td>
+</tr>
+<tr>
+<td><code>[abc]</code></td>
+<td>Google Ads</td>
+<td></td>
+<td><code>AW-...</code></td>
+<td></td>
+<td></td>
+<td>GA4</td>
+<td>☐</td>
+</tr>
+<tr>
+<td><code>[abc]</code></td>
+<td>Meta Píxel</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Cuenta publicitaria</td>
+<td>☐</td>
+</tr>
+<tr>
+<td><code>[abc]</code></td>
+<td>CRM</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Meta, web</td>
+<td>☐</td>
+</tr>
+<tr>
+<td><code>[abc]</code></td>
+<td>Analítica social</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Redes, GA4</td>
+<td>☐</td>
+</tr>
+</tbody>
+</table>
+<h2>Cómo validar</h2>
+<ul>
+<li>Cada vínculo aparece activo <strong>en ambas plataformas</strong> (por ejemplo, GA4 ↔ Google Ads en las dos).</li>
+<li>En Google Ads solo quedan como principales las conversiones del plan.</li>
+<li>El usuario del sistema de Meta ve la app, la cuenta publicitaria y los píxeles en "Activos asignados".</li>
+<li>Ningún activo depende de una cuenta personal; ningún token está escrito fuera de un gestor de credenciales.</li>
+</ul>
+<h2>Errores frecuentes</h2>
+<ul>
+<li>Meta <code>Object with ID ... does not exist</code> o falta de permisos: el usuario del sistema no tiene asignados los activos, o el token tiene un salto de línea.</li>
+<li>Google Ads no deja pasar una acción a secundaria: falta una principal nueva (ver arriba).</li>
+<li>El asistente de conversiones no muestra "Sitio web": usar el camino manual.</li>
+</ul></article><p class="fuente">Fuente: <a href="references/02-cuentas-accesos.md">references/02-cuentas-accesos.md</a></p></section><section class="modulo" id="03-tracking-gtm"><article><h1>Módulo 3: Tracking web y privacidad con GTM (Fase 2)</h1>
+<p>Objetivo: medir visitas y conversiones en todas las plataformas desde <strong>un solo contenedor propio</strong>, sin duplicados y respetando el consentimiento.</p>
+<h2>Paso 0. Limpieza previa</h2>
+<ol>
+<li>Instalar el fragmento de GTM (<code>&lt;head&gt;</code> + <code>&lt;noscript&gt;</code> justo después de <code>&lt;body&gt;</code>) en <strong>todas</strong> las plantillas, una sola vez por página.</li>
+<li>Recrear en GTM todo lo que hoy esté pegado en el HTML (gtag, fbq, scripts de Ads, script del CRM o de analítica social).</li>
+<li>Publicar GTM, validar, y <strong>recién entonces</strong> borrar el código manual del sitio.</li>
+<li>Limpiar el contenedor: etiquetas y activadores viejos o redundantes (por ejemplo, "clic en botón de formulario" cuando ya se mide la página de gracias: duplica y cuenta clics sin envío). Ante la duda, pausar antes de borrar.</li>
+</ol>
+<h2>Paso 1. Consentimiento (Consent Mode v2)</h2>
+<p>Opciones:
+- <strong>Recomendada:</strong> CMP con plantilla de GTM disparada en <strong>Consent Initialization – All Pages</strong>.
+- <strong>Manual:</strong> estado por defecto antes de GTM y actualización al aceptar el banner.</p>
+<pre><code class="language-html">&lt;!-- Antes del fragmento de GTM --&gt;
+&lt;script&gt;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'analytics_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'wait_for_update': 500
+  });
+&lt;/script&gt;
+</code></pre>
+<pre><code class="language-js">// Cuando el usuario acepta en el banner
+gtag('consent', 'update', {
+  'ad_storage': 'granted',
+  'analytics_storage': 'granted',
+  'ad_user_data': 'granted',
+  'ad_personalization': 'granted'
+});
+</code></pre>
+<p>El Píxel de Meta no lee Consent Mode: condicionar su disparo al consentimiento (activador con condición sobre la variable de consentimiento, o <code>fbq('consent', 'revoke')</code> / <code>fbq('consent', 'grant')</code>).</p>
+<p><strong>Validación:</strong> vista previa de GTM, pestaña <em>Consent</em>: <code>denied</code> en la inicialización y <code>granted</code> después de aceptar.</p>
+<h2>Paso 2. Variables</h2>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Tipo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CONST - GA4 ID</code></td>
+<td>Constante</td>
+<td><code>{{GA4_ID}}</code></td>
+</tr>
+<tr>
+<td><code>CONST - AW ID</code></td>
+<td>Constante</td>
+<td><code>{{AW_ID}}</code> (solo números)</td>
+</tr>
+<tr>
+<td><code>CONST - Pixel ID</code></td>
+<td>Constante</td>
+<td><code>{{PIXEL_ID}}</code></td>
+</tr>
+<tr>
+<td><code>Event ID</code></td>
+<td>Plantilla de la galería comunitaria "Unique Event ID" (o JavaScript personalizado)</td>
+<td>ID único por evento, compartido por Píxel y CAPI</td>
+</tr>
+<tr>
+<td><code>DLV - ...</code></td>
+<td>Variable de capa de datos</td>
+<td><code>value</code>, <code>currency</code>, <code>transaction_id</code>, <code>product_name</code>, <code>marca</code>, <code>programa</code> según el dataLayer</td>
+</tr>
+<tr>
+<td>Integradas</td>
+<td>—</td>
+<td>Page Path, Page URL, Click URL, Click Element, Click Classes, Click ID</td>
+</tr>
+</tbody>
+</table>
+<p>"Unique Event ID" no es una variable integrada: Variables → Nueva → "Descubrir más tipos en la Galería de plantillas comunitaria" → buscar <em>Unique Event ID</em> → añadir. Si se prefiere sin plantilla:</p>
+<pre><code class="language-js">// JavaScript personalizado: ID estable dentro del mismo evento de GTM
+function() {
+  return 'ev_' + {{Container Version}} + '_' + google_tag_manager[{{Container ID}}].dataLayer.get('gtm.uniqueEventId');
+}
+</code></pre>
+<h2>Paso 3. Etiquetas base (All Pages)</h2>
+<table>
+<thead>
+<tr>
+<th>Etiqueta</th>
+<th>Tipo</th>
+<th>ID</th>
+<th>Activador</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Google - Tag - GA4</code></td>
+<td>Etiqueta de Google</td>
+<td><code>{{GA4_ID}}</code> (<code>G-...</code>)</td>
+<td>Initialization – All Pages</td>
+</tr>
+<tr>
+<td><code>Google - Tag - Ads</code></td>
+<td>Etiqueta de Google</td>
+<td><code>AW-{{AW_ID}}</code> (<strong>con</strong> prefijo <code>AW-</code>)</td>
+<td>Initialization – All Pages</td>
+</tr>
+<tr>
+<td><code>Google Ads - Vinculador de conversiones</code></td>
+<td>Conversion Linker</td>
+<td>—</td>
+<td>All Pages</td>
+</tr>
+<tr>
+<td><code>Google Ads - Remarketing</code></td>
+<td>Remarketing de Google Ads</td>
+<td><code>{{AW_ID}}</code> (<strong>solo números</strong>)</td>
+<td>All Pages</td>
+</tr>
+<tr>
+<td><code>Meta - Pixel base</code></td>
+<td>HTML personalizado o plantilla de Meta</td>
+<td><code>{{PIXEL_ID}}</code></td>
+<td>All Pages (con consentimiento)</td>
+</tr>
+<tr>
+<td><code>CRM - Script de seguimiento</code></td>
+<td>HTML personalizado</td>
+<td>según el CRM</td>
+<td>All Pages (si se usan reglas de página visitada)</td>
+</tr>
+<tr>
+<td><code>Social - Tracker</code></td>
+<td>HTML personalizado</td>
+<td>según la herramienta</td>
+<td>All Pages (si aplica)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Si GTM avisa "No se encontró ninguna etiqueta de Google en este contenedor" o marca la etiqueta de Ads como "Requiere atención", falta la <strong>Etiqueta de Google con <code>AW-</code></strong>: crearla en All Pages.</li>
+<li>El vinculador de conversiones preserva el <code>gclid</code> en cookies propias aunque el navegador bloquee cookies de terceros (Safari/iOS).</li>
+</ul>
+<pre><code class="language-html">&lt;!-- Meta - Pixel base --&gt;
+&lt;script&gt;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '{{CONST - Pixel ID}}');
+fbq('track', 'PageView');
+&lt;/script&gt;
+</code></pre>
+<h2>Paso 4. Página de gracias</h2>
+<p>Es la forma más robusta de medir formularios, sobre todo si están embebidos (iframe) o son de un tercero.</p>
+<ul>
+<li><strong>Página real, no ancla:</strong> <code>/gracias</code> o <code>/gracias.html</code>, no <code>#gracias</code>. Un ancla puede dispararse dos veces o ninguna (recargas, botón atrás) y no aparece como página en GA4.</li>
+<li>Con el diseño del sitio (encabezado y pie), mensaje de confirmación y botón "Volver" o "Seguir navegando".</li>
+<li><code>noindex</code> para que no aparezca en buscadores ni la visite tráfico orgánico.</li>
+<li>Una por producto o línea (<code>/producto/gracias</code>), o una sola que reciba el producto por parámetro o dataLayer.</li>
+<li>Opcional: empujar datos al dataLayer al cargarla para enriquecer los eventos:
+  ```html
+<br />
+<script>
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({event: 'lead_confirmado', marca: '{{PREFIJO}}', programa: '{{PRODUCTO}}'});
+  </script></li>
+</ul>
+<p>```
+- En el formulario (CRM u otro): cambiar la acción posterior al envío de "Mostrar mensaje" a <strong>"Redirigir a URL"</strong>.</p>
+<h2>Paso 5. Activadores de conversión</h2>
+<h3>Formularios</h3>
+<table>
+<thead>
+<tr>
+<th>Comportamiento</th>
+<th>Activador recomendado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Redirige a página de gracias</td>
+<td>Vista de página, <code>Page Path contiene /gracias</code></td>
+</tr>
+<tr>
+<td>Mensaje AJAX sin cambio de URL</td>
+<td>Evento personalizado empujado al dataLayer (<code>form_success</code>) o visibilidad del mensaje de éxito</td>
+</tr>
+<tr>
+<td>iframe de terceros</td>
+<td><code>postMessage</code> del proveedor, o configurar redirección a página de gracias propia</td>
+</tr>
+<tr>
+<td>Envío de formulario nativo</td>
+<td>"Envío de formulario" con "Comprobar validación" activado</td>
+</tr>
+</tbody>
+</table>
+<h3>WhatsApp, teléfono y correo</h3>
+<ul>
+<li>Tipo: Clic – Solo enlaces.</li>
+<li>Condición: <code>Click URL contiene wa.me</code> <strong>o</strong> <code>Click URL contiene api.whatsapp.com</code> (más robusto que depender de clases CSS). Para llamadas <code>tel:</code> y correo <code>mailto:</code>.</li>
+<li>Si hay varios botones (vendedores, ubicaciones), sumar condición por <code>Page Path</code> o leer un atributo <code>data-</code> del botón para el parámetro <code>ubicacion</code>.</li>
+</ul>
+<h3>Motores externos (reservas, checkout)</h3>
+<ul>
+<li>Los botones de estos motores muchas veces <strong>no son enlaces ni botones</strong> (son <code>div</code> que disparan un formulario), así que el activador de clic no sirve.</li>
+<li>Pedirle a un agente de IA que mapee el flujo: URLs de cada paso, iframes, y <strong>eventos que el motor empuja al dataLayer</strong> (por ejemplo <code>search_submit</code> al buscar tarifas, <code>form_success</code> o <code>purchase</code> al reservar).</li>
+<li>Crear activadores de <strong>evento personalizado</strong> con el nombre exacto del evento (respetando mayúsculas y guiones bajos) y leer <code>value</code>, <code>currency</code>, <code>transaction_id</code> con variables de capa de datos.</li>
+<li>Si el motor redirige a una página de gracias propia que no existe (error 404), pedir al proveedor que la cree.</li>
+<li>El motor puede cargar su propio contenedor GTM y propiedades: son del proveedor, no se tocan.</li>
+</ul>
+<h2>Paso 5b. Traducir los eventos de un motor externo a eventos estándar</h2>
+<p>Los motores de reservas, checkout o formularios de terceros suelen empujar al dataLayer <strong>eventos con nombres y estructura propios</strong> (por ejemplo <code>px_context</code>, <code>search_submit</code>, <code>form_success</code>, con campos como <code>value</code>, <code>currency</code>, <code>transaction_id</code>, <code>product_name</code>, <code>start_date</code>). GA4, Google Ads y Meta no los entienden así. GTM actúa como <strong>traductor</strong>: escucha el evento propietario, toma sus datos y los reenvía con el nombre y el formato estándar de cada plataforma.</p>
+<h3>1. Relevar el diccionario del motor</h3>
+<p>Con un agente de IA (<code>templates/prompts-agentes-ia.md</code>, pedido 2) o con la pestaña <em>Data Layer</em> de la vista previa de GTM, listar:
+- Cada evento que empuja el motor y <strong>cuándo</strong> se dispara (carga, búsqueda, selección, formulario, confirmación, sin disponibilidad).
+- Los campos de cada evento y un ejemplo real de valores (fijarse si <code>value</code> llega como texto o número y en qué moneda).
+- Si algún evento ocurre <strong>dentro de un iframe</strong> (llega al dataLayer del sitio por <code>postMessage</code> o no llega).</p>
+<h3>2. Armar la tabla de traducción</h3>
+<table>
+<thead>
+<tr>
+<th>Paso del embudo</th>
+<th>Evento del motor (ejemplo)</th>
+<th>GA4 (estándar)</th>
+<th>Google Ads</th>
+<th>Meta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ve disponibilidad / resultados</td>
+<td>evento de contexto o resultados</td>
+<td><code>view_item_list</code> o <code>view_item</code></td>
+<td>— (o secundaria)</td>
+<td><code>ViewContent</code></td>
+</tr>
+<tr>
+<td>Inicia búsqueda de fechas</td>
+<td><code>search_submit</code></td>
+<td><code>search</code> o evento propio <code>buscar_tarifas</code></td>
+<td><code>[abc] inicio reserva</code> (secundaria o principal según el plan)</td>
+<td><code>Search</code></td>
+</tr>
+<tr>
+<td>Selecciona producto</td>
+<td><code>add_to_cart</code></td>
+<td><code>add_to_cart</code></td>
+<td>—</td>
+<td><code>AddToCart</code></td>
+</tr>
+<tr>
+<td>Abre el formulario de datos</td>
+<td><code>form_view</code></td>
+<td><code>begin_checkout</code></td>
+<td>—</td>
+<td><code>InitiateCheckout</code></td>
+</tr>
+<tr>
+<td>Confirma la compra o reserva</td>
+<td><code>form_success</code> / evento de compra</td>
+<td><code>purchase</code></td>
+<td><code>[abc] reserva exitosa</code> (principal, <strong>valor dinámico</strong>)</td>
+<td><code>Purchase</code></td>
+</tr>
+<tr>
+<td>Sin disponibilidad</td>
+<td><code>no_inventory</code></td>
+<td>evento propio <code>sin_disponibilidad</code></td>
+<td>—</td>
+<td>— (sirve para públicos o informes)</td>
+</tr>
+</tbody>
+</table>
+<p>Usar los nombres estándar de cada plataforma siempre que exista uno equivalente; los propios, solo para lo que no tenga equivalente.</p>
+<h3>3. Crear las variables de capa de datos</h3>
+<p>Una por campo que se vaya a reenviar: <code>DLV - motor - value</code>, <code>DLV - motor - currency</code>, <code>DLV - motor - transaction_id</code>, <code>DLV - motor - product_name</code>, <code>DLV - motor - start_date</code>, etc. (Versión de capa de datos 2.)</p>
+<p>Si <code>value</code> llega como texto, convertirlo a número con una variable de JavaScript personalizado:</p>
+<pre><code class="language-js">function() {
+  var v = {{DLV - motor - value}};
+  if (v === undefined || v === null || v === '') return undefined;
+  var n = parseFloat(String(v).replace(/[^0-9.,-]/g, '').replace(',', '.'));
+  return isNaN(n) ? undefined : n;
+}
+</code></pre>
+<p>Si <code>currency</code> puede venir vacía, usar una variable de búsqueda con un valor por defecto (por ejemplo, la moneda de la cuenta).</p>
+<h3>4. Crear un activador por evento propietario</h3>
+<p>Tipo <strong>Evento personalizado</strong>, con el nombre <strong>exacto</strong> del evento del motor (<code>form_success</code>, <code>search_submit</code>). Si el mismo nombre se dispara en contextos distintos, sumar condiciones (por ejemplo <code>Page Path</code> o un campo del evento).</p>
+<h3>5. Crear las etiquetas traductoras</h3>
+<p><strong>GA4 - Evento - purchase (motor)</strong>
+- Nombre del evento: <code>purchase</code>
+- Parámetros: <code>transaction_id</code> = <code>{{DLV - motor - transaction_id}}</code>, <code>value</code> = <code>{{JS - motor - value número}}</code>, <code>currency</code> = <code>{{DLV - motor - currency}}</code>, <code>marca</code> = <code>{{PREFIJO}}</code>
+- Si se dispone del detalle, <code>items</code> con <code>item_name</code> = <code>{{DLV - motor - product_name}}</code>
+- Activador: evento propietario de confirmación
+- En GA4: <code>purchase</code> como evento clave. Así aparece en los informes de comercio electrónico y se puede importar o usar en Google Ads.</p>
+<p><strong>Google Ads - Conversión - reserva exitosa (motor)</strong>
+- ID y etiqueta de la conversión de compra
+- <strong>Valor</strong> = <code>{{JS - motor - value número}}</code>, <strong>moneda</strong> = <code>{{DLV - motor - currency}}</code>, <strong>ID de transacción</strong> = <code>{{DLV - motor - transaction_id}}</code> (evita contar dos veces la misma reserva si el evento se repite)
+- En Google Ads, la acción configurada con "usar valores distintos para cada conversión" y recuento "Todas".
+- Activador: el mismo evento propietario</p>
+<p><strong>Meta - Purchase (motor)</strong></p>
+<pre><code class="language-html">&lt;script&gt;
+  fbq('track', 'Purchase', {
+    value: {{JS - motor - value número}},
+    currency: '{{DLV - motor - currency}}',
+    content_name: '{{DLV - motor - product_name}}',
+    marca: '{{PREFIJO}}'
+  }, {eventID: '{{DLV - motor - transaction_id}}'});
+&lt;/script&gt;
+</code></pre>
+<p>Usar el ID de transacción como <code>eventID</code> permite deduplicar con CAPI si después se envía la misma venta por servidor.</p>
+<p>Repetir el patrón para los pasos intermedios (inicio de reserva, selección, formulario) con sus eventos estándar.</p>
+<h3>6. Cuidados</h3>
+<ul>
+<li><strong>Contenedor del proveedor:</strong> si el motor carga su propio GTM, puede enviar sus propios eventos a una propiedad del proveedor. Confirmar que no envía a <strong>nuestros</strong> IDs (si lo hiciera, habría doble conteo) y coordinar con el proveedor qué mide cada contenedor.</li>
+<li><strong>Eventos dentro de iframes:</strong> si la confirmación ocurre en un iframe y el evento no llega al dataLayer del sitio, usar la página de gracias del motor (pedirla al proveedor si da 404) o pedir que el motor envíe el evento por <code>postMessage</code>.</li>
+<li><strong>Página de gracias + evento:</strong> si existen las dos, elegir <strong>una sola</strong> como disparador de la conversión, para no contar doble.</li>
+<li><strong>Repeticiones:</strong> si el evento de confirmación se dispara más de una vez (recarga), el ID de transacción en Google Ads y el <code>eventID</code> en Meta evitan el doble conteo; en GA4, <code>transaction_id</code> también deduplica compras.</li>
+<li><strong>Nombres del motor:</strong> pedirle al proveedor que no los cambie (incluirlo en el pedido único del módulo 1); un cambio de nombre rompe la traducción sin aviso.</li>
+</ul>
+<h3>Cómo validar</h3>
+<ol>
+<li>Vista previa de GTM: recorrer el motor hasta la confirmación (con una reserva de prueba acordada con el proveedor, o con el modo de prueba si existe).</li>
+<li>En cada paso, el evento propietario aparece en <em>Data Layer</em> y dispara las etiquetas traductoras <strong>una vez</strong>, con las variables completas (<code>value</code> numérico, <code>currency</code>, <code>transaction_id</code>).</li>
+<li>GA4 DebugView: llega <code>purchase</code> con valor y moneda; a las 24–48 h aparece en informes de comercio electrónico.</li>
+<li>Meta Probar eventos: llega <code>Purchase</code> con valor.</li>
+<li>Google Ads: la conversión registra el valor (recordar que solo se atribuye si hubo clic en un anuncio).</li>
+</ol>
+<h2>Paso 6. Etiquetas de eventos</h2>
+<p>Una etiqueta por plataforma y por evento del plan. Ejemplo para "lead" de un producto:</p>
+<p><strong>GA4 - Evento - Lead {{Producto}}</strong>
+- Tipo: Evento de GA4, nombre <code>generate_lead</code>
+- Parámetros: <code>marca: {{PREFIJO}}</code>, <code>producto: {{producto}}</code>, <code>landing: {{landing}}</code>
+- Activador: Gracias {{Producto}}
+- En GA4: marcar <code>generate_lead</code> como evento clave y registrar <code>marca</code>, <code>producto</code>, <code>landing</code> como <strong>dimensiones personalizadas</strong> de evento (si no, no aparecen en informes).</p>
+<p><strong>Google Ads - Conversión - Lead {{Producto}}</strong>
+- Tipo: Seguimiento de conversiones de Google Ads; ID de conversión <code>{{CONST - AW ID}}</code> (solo números); etiqueta <code>{{AW_LABEL}}</code>
+- Conversiones avanzadas: activar con email y teléfono del formulario (desde variables de dataLayer o selectores CSS)
+- Activador: Gracias {{Producto}}</p>
+<p><strong>Meta - Lead {{Producto}}</strong></p>
+<pre><code class="language-html">&lt;script&gt;
+  fbq('track', 'Lead', {
+    content_name: '{{producto}}',
+    content_category: '{{PREFIJO}}',
+    marca: '{{PREFIJO}}'
+  }, {eventID: '{{Event ID}}'});
+&lt;/script&gt;
+</code></pre>
+<p><strong>Meta - Contacto WhatsApp</strong></p>
+<pre><code class="language-html">&lt;script&gt;
+  fbq('track', 'Contact', {content_name: 'whatsapp', marca: '{{PREFIJO}}'},
+      {eventID: '{{Event ID}}'});
+&lt;/script&gt;
+</code></pre>
+<p>Reglas para Meta:
+- Eventos estándar con <code>fbq('track', ...)</code>; personalizados <strong>solo</strong> con <code>fbq('trackCustom', 'nombre_evento', {...})</code>. Un <code>fbq('track', 'Nombre Inventado')</code> genera eventos con error de formato.
+- Marca o producto van como parámetros personalizados, <strong>nunca</strong> en <code>value</code> (es monetario) ni <code>currency</code>.
+- En el Administrador de eventos, "Lead" aparece como <strong>"Cliente potencial"</strong>.
+- Para separar marcas en una cuenta compartida, crear <strong>conversiones personalizadas</strong>: evento Cliente potencial + regla por parámetro (<code>marca</code> es igual a <code>{{PREFIJO}}</code>) o por URL (<code>contiene /producto/</code>). Nombre: <code>[abc] lead web</code>.</p>
+<h2>Paso 7. API de Conversiones (CAPI) de Meta</h2>
+<p>Opciones, de menor a mayor esfuerzo:
+1. <strong>Integración nativa</strong> de la plataforma del sitio, la tienda o el CRM (si existe).
+2. <strong>Configuración sin código de Meta</strong> (Gateway de API de Conversiones o integraciones del Administrador de eventos).
+3. <strong>Plantilla comunitaria de GTM web</strong> para CAPI (las hay de proveedores especializados en tracking del lado del servidor). GTM muestra una advertencia de permisos por ser de terceros: es normal. Configuración:
+   - Pixel ID y Access Token (el token, idealmente, desde una variable o configuración protegida; quien tenga acceso al contenedor podrá verlo).
+   - Event Name: <code>Lead</code> (o el que corresponda).
+   - <strong>Manual Event ID:</strong> activado, con <code>{{Event ID}}</code> (el mismo que usa la etiqueta del Píxel).
+   - Parámetros: identificar la marca en <code>content_name</code> o en parámetros personalizados; <strong><code>value</code> vacío</strong> si no hay monto.
+   - Opciones avanzadas: <strong>desmarcar</strong> "Send browser event", "Initialize Pixel" e "Inject Base Code" si el Píxel del navegador ya está en otra etiqueta; dejar solo "Send server event".
+   - Activador: el mismo del Píxel (página de gracias).
+4. <strong>GTM del lado del servidor</strong> con la plantilla oficial de CAPI (más robusto, requiere servidor).
+5. <strong>Desde la plataforma de automatización</strong> cuando la conversión ocurre en el CRM (venta offline): <code>POST https://graph.facebook.com/{{VERSION}}/{{PIXEL_ID}}/events</code> con <code>event_name</code>, <code>event_time</code>, <code>action_source</code>, <code>event_id</code> y <code>user_data</code> hasheado.</p>
+<p>Validar en Administrador de eventos → <strong>Probar eventos</strong>: el evento llega por navegador y servidor y figura deduplicado. Revisar la calidad de coincidencia.</p>
+<h2>Paso 8. UTMs</h2>
+<ul>
+<li><code>utm_source</code>: <code>google</code>, <code>facebook</code>, <code>instagram</code>, <code>email</code>, <code>whatsapp</code></li>
+<li><code>utm_medium</code>: <code>cpc</code>, <code>paid_social</code>, <code>email</code>, <code>social</code>, <code>referral</code></li>
+<li><code>utm_campaign</code>: igual al nombre de la campaña, en minúsculas: <code>[abc] crucero 2027 caribe lead</code></li>
+<li><code>utm_content</code>: anuncio o pieza</li>
+</ul>
+<p>Google Ads: etiquetado automático (gclid) activado. Meta: parámetros dinámicos de URL (<code>{{campaign.name}}</code>, <code>{{ad.name}}</code>).</p>
+<p>Si el CRM debe guardar el origen, capturar UTMs y gclid/fbclid en campos ocultos del formulario.</p>
+<h2>Paso 9. Validación antes de publicar</h2>
+<ol>
+<li>GTM → <strong>Vista previa</strong>: recorrer home → producto → formulario → gracias → clic WhatsApp. Cada etiqueta dispara <strong>una vez</strong> y en el momento correcto. En la página de gracias revisar la pestaña <em>Data Layer</em>.</li>
+<li>GA4 → Administrar → <strong>DebugView</strong>: llegan los eventos con sus parámetros (con la vista previa abierta).</li>
+<li>Meta → <strong>Probar eventos</strong>: <code>PageView</code>, <code>Lead</code> / Cliente potencial, <code>Contact</code>; si hay CAPI, deduplicados.</li>
+<li>Google Ads → estado y "Última detección" de cada conversión (ver módulo 2: sin clics en anuncios no pasa a activa).</li>
+<li>Código fuente: no queda ningún ID fuera de GTM.</li>
+<li><strong>Enviar → Publicar</strong> con nombre y descripción de versión (qué cambió y por qué). Sin publicar, nada de lo configurado existe en el sitio.</li>
+<li>Volver a revisar a los pocos días: eventos duplicados (por ejemplo, restos de pruebas viejas con nombres parecidos) y conversiones que no registran.</li>
+</ol>
+<h2>Errores frecuentes</h2>
+<ul>
+<li>Doble conteo por código manual + GTM, o el mismo contenedor cargado varias veces.</li>
+<li>Formularios AJAX o en iframe sin activador válido: el lead nunca se mide.</li>
+<li>Enlaces de redes o botones con <code>href="#"</code>: el clic no se puede medir por URL.</li>
+<li>Banner de cookies "cosmético" sin Consent Mode: se pierde la conversión modelada.</li>
+<li>Parámetros de GA4 no registrados como dimensiones personalizadas.</li>
+<li><code>AW-</code> en el campo de ID de una etiqueta de conversión o remarketing (va solo el número), o falta de la Etiqueta de Google con <code>AW-</code>.</li>
+<li>Texto en el campo <code>value</code> de Meta.</li>
+</ul></article><p class="fuente">Fuente: <a href="references/03-tracking-gtm.md">references/03-tracking-gtm.md</a></p></section><section class="modulo" id="04-crm-conversiones-offline"><article><h1>Módulo 4: CRM, origen del lead y conversiones offline (Fase 3)</h1>
+<p>Objetivo: que cada contacto entre con su origen (marca, canal, campaña, producto), que su estado avance solo, y que las ventas vuelvan a las plataformas publicitarias para optimizar.</p>
+<p>Los CRM usan nombres distintos (etiquetas, tags, propiedades, listas, segmentos, workflows, automatizaciones); los conceptos son los mismos. Preguntá qué CRM usa la empresa y traducí cada paso a su interfaz.</p>
+<h2>Paso 1. Taxonomía de etiquetas (o propiedades)</h2>
+<p>Vocabulario cerrado, <strong>minúsculas, sin tildes</strong>, con prefijo. Muchos CRM convierten las etiquetas a minúsculas por su cuenta: definirlas así desde el inicio evita duplicados visuales.</p>
+<h3>Jerarquía recomendada</h3>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Formato</th>
+<th>Ejemplos</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estado (etiquetas "de mando")</td>
+<td><code>[prefijo] lead</code> / <code>[prefijo] cliente</code></td>
+<td><code>[abc] lead</code>, <code>[abc] pasajero</code></td>
+<td>Conteos directos por marca en el BI y prioridad visible para el vendedor</td>
+</tr>
+<tr>
+<td>Producto + año + estado</td>
+<td><code>[prefijo] producto año lead</code> / <code>... cliente</code></td>
+<td><code>[abc] china 2026 lead</code>, <code>[abc] china 2026 pasajero</code></td>
+<td>Saber quién preguntó y quién compró cada producto, y la antigüedad del cliente</td>
+</tr>
+<tr>
+<td>Canal de entrada</td>
+<td><code>[prefijo] canal</code></td>
+<td><code>[abc] web</code>, <code>[abc] whatsapp</code>, <code>[abc] meta ads</code></td>
+<td>Atribución de origen</td>
+</tr>
+<tr>
+<td>Genérico sin marca identificable</td>
+<td><code>canal</code></td>
+<td><code>meta ads</code>, <code>whatsapp</code></td>
+<td>Cuando el origen no permite saber la marca</td>
+</tr>
+<tr>
+<td>Segmentos operativos</td>
+<td>según uso</td>
+<td><code>zona: ...</code>, <code>agente: ...</code>, <code>grupo</code>, <code>convenio</code></td>
+<td>Acciones segmentadas (mantenerlos si se usan)</td>
+</tr>
+</tbody>
+</table>
+<p>Criterios:
+- Usar <strong>"lead"</strong> en lugar de "consulta": es más preciso.
+- El <strong>año</strong> en las etiquetas de producto es obligatorio cuando el producto se repite (viajes, ediciones, temporadas).
+- Las etiquetas genéricas de marca sin estado (<code>viajes tecnicos</code>) sobran si todas llevan prefijo.
+- <code>[prefijo] lead</code> sirve como "bolsa de entrada" cuando el contacto todavía no eligió producto.
+- Si el CRM tiene campos propios para origen (fuente, campaña, UTM), usarlos además de las etiquetas: los campos sirven para informes y las etiquetas, para segmentar y automatizar.</p>
+<h3>Efecto espejo con las campañas</h3>
+<p>Nombrar cada campaña <strong>exactamente igual</strong> a la etiqueta que debe recibir el lead (<code>[abc] china 2026 lead</code>) y configurar la integración del CRM con Meta Lead Ads para <strong>etiquetar por nombre de campaña</strong> (no por ID de anuncio o conjunto). El lead entra con su etiqueta final, sin limpieza posterior.</p>
+<h2>Paso 2. Limpieza de una base heredada</h2>
+<ol>
+<li><strong>Exportar todas las etiquetas</strong> a una planilla.</li>
+<li><strong>Mapear antes de ejecutar:</strong> armar una hoja de ruta con estas columnas, para repartir el trabajo entre varias personas:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Etiqueta actual</th>
+<th>Marca</th>
+<th>Acción</th>
+<th>Etiqueta destino</th>
+<th>Método</th>
+<th>Responsable</th>
+<th>Hecho</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VT - Brasil 2026</code></td>
+<td>abc</td>
+<td>Fusionar</td>
+<td><code>[abc] brasil 2026 lead</code></td>
+<td>Manual</td>
+<td></td>
+<td>☐</td>
+</tr>
+<tr>
+<td><code>ad_5259...</code></td>
+<td>abc</td>
+<td>Fusionar</td>
+<td><code>[abc] meta ads</code></td>
+<td>Segmento + acción masiva</td>
+<td></td>
+<td>☐</td>
+</tr>
+<tr>
+<td><code>https://sitio/...</code></td>
+<td>—</td>
+<td>Eliminar</td>
+<td>—</td>
+<td>Automatización</td>
+<td></td>
+<td>☐</td>
+</tr>
+</tbody>
+</table>
+<p>Y una segunda pestaña con las <strong>etiquetas nuevas</strong> (las que no existen todavía), con la regla que las asigna.
+3. <strong>Fusionar, no desasociar:</strong> al quitar una etiqueta de los contactos, la etiqueta queda vacía en la base. Fusionar mueve los contactos a la maestra y elimina la vieja.
+4. <strong>Etiquetas ambiguas</strong> (IDs de anuncio que pueden ser de cualquier marca): crear segmentos cruzados (<code>etiqueta contiene ad_</code> <strong>y</strong> <code>etiqueta contiene [abc]</code> u origen de la marca), aplicar la etiqueta correcta en forma masiva y después eliminar la ambigua. Si no hay forma de saber la marca, usar la etiqueta genérica.
+5. <strong>Cortar la fuente de basura:</strong> desactivar el etiquetado por ID de anuncio o conjunto en la integración con Meta, y revisar las etiquetas automáticas por URL visitada (o por interés) que genera el CRM. Si no se pueden apagar, eliminarlas con un workflow o filtrarlas en los informes quedándose solo con las etiquetas con prefijo.
+6. Orden de trabajo: <strong>fusiones → formularios (etiquetas de entrada correctas) → automatizaciones</strong>.</p>
+<p>Limitación habitual: algunos CRM <strong>no permiten disparadores con "contiene"</strong> en las automatizaciones. En ese caso se necesita un disparador por etiqueta vieja, todos vinculados a la misma acción (agregar la nueva y quitar la vieja).</p>
+<h2>Paso 3. Captura del origen</h2>
+<ul>
+<li><strong>Formularios web:</strong> cada formulario asigna una etiqueta de entrada (<code>[abc] web</code>) y el producto. Campos ocultos para <code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>gclid</code>, <code>fbclid</code>. Acción posterior al envío: redirigir a la página de gracias (módulo 3).</li>
+<li><strong>Meta Lead Ads:</strong> integración nativa, etiquetando por nombre de campaña.</li>
+<li><strong>WhatsApp / Instagram / Facebook:</strong> integración por canal, que asigna la etiqueta de canal.</li>
+<li><strong>Página visitada:</strong> si el CRM tiene script de seguimiento, reglas "visitó URL contiene <code>/producto/</code>" → etiqueta de interés.</li>
+<li><strong>Planillas o cargas externas:</strong> siempre por automatización con normalización (módulo 7), nunca a mano.</li>
+<li>Verificar en la ficha de un contacto reciente que los campos de origen (fuente, medio, campaña) estén completos.</li>
+</ul>
+<h2>Paso 4. Workflows de estado</h2>
+<table>
+<thead>
+<tr>
+<th>Disparador</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Se agrega etiqueta de entrada (<code>[abc] web</code>, <code>[abc] whatsapp</code>)</td>
+<td>Agregar <code>[abc] lead</code></td>
+</tr>
+<tr>
+<td>Etiqueta de campaña de una marca (<code>[abc] ... lead</code>)</td>
+<td>Agregar <code>[abc] meta ads</code> y <code>[abc] lead</code></td>
+</tr>
+<tr>
+<td>Oportunidad pasa a "Ganada"</td>
+<td>Agregar <code>[abc] cliente</code> (y <code>[abc] producto año cliente</code>); quitar <code>[abc] lead</code></td>
+</tr>
+<tr>
+<td>Se agrega etiqueta basura (URL, ID numérico)</td>
+<td>Eliminarla</td>
+</tr>
+<tr>
+<td>Lead sin actividad en N días</td>
+<td>Etiqueta de reactivación o tarea al vendedor</td>
+</tr>
+</tbody>
+</table>
+<h2>Paso 5. Fechas: la "ley del eje temporal"</h2>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Campo de fecha</th>
+<th>Para medir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consultas / demanda viva</td>
+<td>Última interacción (último contacto)</td>
+<td>Volumen operativo del período, <strong>incluye clientes históricos que vuelven a consultar</strong></td>
+</tr>
+<tr>
+<td>Contactos nuevos</td>
+<td>Fecha de creación del contacto</td>
+<td>Crecimiento neto de la base</td>
+</tr>
+<tr>
+<td>Oportunidades</td>
+<td>Fecha de creación de la oportunidad</td>
+<td>Negocios abiertos en el período</td>
+</tr>
+<tr>
+<td>Ventas</td>
+<td>Fecha de cierre + estado "Ganada"</td>
+<td>Ventas del período</td>
+</tr>
+</tbody>
+</table>
+<p>Medir consultas por fecha de creación esconde a los clientes que vuelven y genera una brecha entre lo que ve el equipo comercial y lo que ve la dirección.</p>
+<p>Toda carga por API debe hacer <strong>upsert por email</strong> (crear o actualizar) para que el contacto existente refresque su última interacción en lugar de duplicarse.</p>
+<h2>Paso 6. Carga por API (estructura típica)</h2>
+<pre><code class="language-json">POST {{CRM_API}}/contacts
+Authorization: {{según el CRM}}
+
+{
+  &quot;first_name&quot;: &quot;Ana&quot;,
+  &quot;last_name&quot;: &quot;Pérez&quot;,
+  &quot;email&quot;: &quot;ana@ejemplo.com&quot;,
+  &quot;phone&quot;: &quot;5493410000000&quot;,
+  &quot;status&quot;: &quot;customer&quot;,
+  &quot;tags&quot;: [&quot;[abc] cliente&quot;, &quot;[abc] brasil 2026 cliente&quot;],
+  &quot;custom_fields&quot;: [
+    {&quot;field&quot;: &quot;dni&quot;, &quot;value&quot;: &quot;...&quot;},
+    {&quot;field&quot;: &quot;pasaporte&quot;, &quot;value&quot;: &quot;...&quot;}
+  ]
+}
+</code></pre>
+<ul>
+<li>Los valores normativos van <strong>en el idioma de la API</strong> (por ejemplo <code>customer</code>, no <code>cliente</code>): si no se reconocen, el CRM asigna el estado por defecto (a menudo "lead frío").</li>
+<li>Campos personalizados según el formato de la API (a menudo un array <code>field</code> / <code>value</code>). Si un campo no se reconoce, probar con la clave técnica y con la etiqueta visible.</li>
+<li>Email con <code>trim().toLowerCase()</code>; teléfono solo dígitos con código de país.</li>
+<li>Revisar en la documentación del CRM el endpoint de upsert y el parámetro para filtrar por segmento.</li>
+</ul>
+<h2>Paso 7. Conversiones offline (venta → plataformas)</h2>
+<p>Para que Google y Meta optimicen por ventas reales y no solo por leads:</p>
+<p><strong>Google Ads</strong>
+- Importación de conversiones desde el CRM (conector nativo, si existe).
+- Conversiones avanzadas para leads: el tag del formulario envía email/teléfono hasheado y luego se sube la venta con el mismo identificador.
+- Subida por <code>gclid</code> guardado en el CRM (planilla programada o API).</p>
+<p><strong>Meta</strong>
+- API de Conversiones con <code>action_source: "system_generated"</code> (o el que corresponda) y evento <code>Purchase</code> o personalizado (<code>QualifiedLead</code>), con email/teléfono hasheados y valor.
+- O integración nativa CRM → Meta (embudo de leads de Meta), si el CRM la ofrece.</p>
+<p>Enviar al menos dos etapas (lead calificado y venta) permite optimizar por calidad y no solo por volumen.</p>
+<h2>Cómo validar</h2>
+<ul>
+<li>Lead de prueba por cada canal → entra con etiquetas de estado, canal y producto correctas y con campos de origen completos.</li>
+<li>Volver a cargar el mismo email → no se duplica y se actualiza la última interacción.</li>
+<li>Marcar una oportunidad de prueba como ganada → el contacto pasa a cliente.</li>
+<li>Venta de prueba → aparece como conversión offline en Google Ads (24–72 h) y en Meta.</li>
+<li>La lista de etiquetas no crece con basura nueva en la semana siguiente.</li>
+</ul></article><p class="fuente">Fuente: <a href="references/04-crm-conversiones-offline.md">references/04-crm-conversiones-offline.md</a></p></section><section class="modulo" id="05-publicos-remarketing"><article><h1>Módulo 5: Públicos y remarketing (Fase 4)</h1>
+<p>Objetivo: tener públicos por evento y por etapa del embudo en Google y Meta, alimentados por la web y por el CRM, con exclusiones que eviten pagar por quien ya convirtió.</p>
+<h2>Paso 1. Matriz de públicos</h2>
+<p>Diseñarla antes de crear nada. Una fila por público y por marca:</p>
+<table>
+<thead>
+<tr>
+<th>Público</th>
+<th>Fuente</th>
+<th>Regla de inclusión</th>
+<th>Exclusión</th>
+<th>Ventana</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[abc] visitantes producto</code></td>
+<td>Web (Píxel / GA4)</td>
+<td>URL contiene <code>/producto/</code></td>
+<td>URL contiene <code>/producto/gracias</code></td>
+<td>30 días</td>
+<td>Remarketing a no convertidos</td>
+</tr>
+<tr>
+<td><code>[abc] intención alta</code></td>
+<td>Web</td>
+<td><code>click_whatsapp</code> o <code>begin_checkout</code></td>
+<td>Leads / compradores</td>
+<td>14 días</td>
+<td>Remarketing de cierre</td>
+</tr>
+<tr>
+<td><code>[abc] leads</code></td>
+<td>Web (evento)</td>
+<td><code>generate_lead</code> / <code>Lead</code></td>
+<td>Clientes</td>
+<td>30–90 días</td>
+<td>Nutrición, seguimiento</td>
+</tr>
+<tr>
+<td><code>[abc] consultas vivas</code></td>
+<td>CRM</td>
+<td>Etiqueta contiene <code>[abc]</code> + última interacción ≤ 30 días</td>
+<td>Clientes</td>
+<td>30 días</td>
+<td>Remarketing de alta intención</td>
+</tr>
+<tr>
+<td><code>[abc] clientes</code></td>
+<td>CRM</td>
+<td>Etiqueta contiene <code>[abc] cliente</code></td>
+<td>—</td>
+<td>Toda la base</td>
+<td><strong>Exclusión</strong> de prospección; venta cruzada; base para similares</td>
+</tr>
+<tr>
+<td><code>[abc] segmento especial</code></td>
+<td>CRM</td>
+<td>Etiqueta contiene <code>grupo</code> / <code>convenio</code></td>
+<td>—</td>
+<td>Toda la base</td>
+<td>Campañas exclusivas</td>
+</tr>
+<tr>
+<td><code>[abc] similares clientes</code></td>
+<td>Meta Lookalike / Google segmentos similares o "optimizado"</td>
+<td>Basado en <code>[abc] clientes</code></td>
+<td>Clientes</td>
+<td>—</td>
+<td>Prospección</td>
+</tr>
+</tbody>
+</table>
+<p>Criterios:
+- Usar el operador <strong>contiene</strong> en las reglas para absorber variantes.
+- Los públicos del CRM son los más valiosos; los de la web se llenan solos y sirven para volumen.
+- Cada campaña de prospección <strong>excluye clientes</strong> (y, según el objetivo, leads recientes).</p>
+<h2>Paso 2. Públicos web en Meta</h2>
+<p>Administrador de anuncios → Públicos → Crear público personalizado → Sitio web:
+1. Origen: el píxel de la marca.
+2. Regla: "Personas que visitaron páginas específicas" → URL contiene <code>/producto/</code>, o "Eventos" → <code>Lead</code> / <code>Contact</code>.
+3. Excluir: URL contiene <code>/gracias</code> o evento <code>Lead</code>.
+4. Ventana: 30 días (máximo 180).
+5. Nombre según convención: <code>[abc] web visitantes crucero 30d</code>.</p>
+<p>Para públicos por interacción: interacción con perfil de Instagram o página de Facebook, reproducción de video (50 %, 75 %), formularios de Lead Ads abiertos sin enviar.</p>
+<h2>Paso 3. Públicos web en Google Ads</h2>
+<p>Herramientas → Administrador de públicos → Segmentos → Visitantes del sitio web:
+1. Regla de inclusión: visitantes de una página con URL que contiene <code>/producto/</code>.
+2. Regla de exclusión: URL contiene <code>/producto/gracias</code>.
+3. Duración: 30 días.</p>
+<p>Alternativa: crear audiencias en <strong>GA4</strong> (Administrar → Audiencias) por evento o secuencia, que se comparten automáticamente con Google Ads si las cuentas están vinculadas y las señales de Google están activadas. GA4 permite reglas más ricas (secuencias, parámetros como <code>producto</code>).</p>
+<h2>Paso 4. Públicos de CRM (listas de clientes)</h2>
+<p><strong>Opción manual (solo para la carga inicial):</strong> exportar el segmento, normalizar (email en minúsculas sin espacios, teléfono con código de país y solo dígitos) y subir como lista de clientes. Meta y Google hashean al subir.</p>
+<p><strong>Opción recomendada: sincronización automática</strong> (módulo 7, flujo 2):
+1. En el CRM, crear un <strong>segmento guardado</strong> por público con su regla (etiqueta contiene ... + fecha).
+2. En Meta, crear un público personalizado vacío de tipo "Lista de clientes" y anotar su ID.
+3. Armar la matriz <code>segment_id</code> ↔ <code>audience_id</code> en la automatización.
+4. Programar la sincronización (semanal o quincenal) con hashing SHA-256.</p>
+<p>En Google Ads: Customer Match (requiere cuenta con historial de cumplimiento y gasto). Se sube por la API de Google Ads, por planilla programada o por integración nativa del CRM.</p>
+<p>Considerar las políticas de cada plataforma: Meta limita públicos personalizados en categorías especiales (vivienda, empleo, crédito, temas sociales) y Google exige que los datos de Customer Match se hayan obtenido con consentimiento.</p>
+<h2>Paso 5. Públicos similares</h2>
+<ul>
+<li>Meta: públicos similares a partir de <code>[abc] clientes</code> (1 % para precisión, 3–5 % para volumen). El público semilla necesita un mínimo de 100 personas de un mismo país; ideal 1.000 o más.</li>
+<li>Google: usar las listas de clientes como señal en campañas Performance Max o Demand Gen ("señales de público") y la segmentación optimizada.</li>
+</ul>
+<h2>Paso 6. Uso en campañas</h2>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Público</th>
+<th>Objetivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prospección</td>
+<td>Similares, intereses, amplia</td>
+<td>Leads / ventas, <strong>excluyendo clientes</strong></td>
+</tr>
+<tr>
+<td>Consideración</td>
+<td>Visitantes web, interacción en redes</td>
+<td>Leads</td>
+</tr>
+<tr>
+<td>Cierre</td>
+<td>Intención alta, consultas vivas</td>
+<td>Conversión / mensajes</td>
+</tr>
+<tr>
+<td>Fidelización</td>
+<td>Clientes</td>
+<td>Venta cruzada, recompra, referidos</td>
+</tr>
+</tbody>
+</table>
+<h2>Cómo validar</h2>
+<ul>
+<li>Los tamaños de los públicos de CRM coinciden (con margen de coincidencia del 40–80 % en Meta) con la cantidad de contactos del segmento.</li>
+<li>El público de consultas vivas coincide 1:1 en cantidad de registros enviados con la métrica de demanda viva del tablero (misma regla, misma fecha).</li>
+<li>Los públicos web se están llenando (Meta: estado "Listo"; Google: tamaño visible en 24–48 h).</li>
+<li>Ninguna campaña de prospección corre sin la exclusión de clientes.</li>
+</ul></article><p class="fuente">Fuente: <a href="references/05-publicos-remarketing.md">references/05-publicos-remarketing.md</a></p></section><section class="modulo" id="06-reportes-bi"><article><h1>Módulo 6: Reportes y BI (Fase 5)</h1>
+<p>Objetivo: un tablero que muestre costo por etapa del embudo (CPL, CPO, CAC), filtrable por marca, fuente y producto, con números que coincidan con cada plataforma de origen.</p>
+<p>Los pasos describen conceptos que existen en cualquier herramienta de BI: combinación de fuentes (blending, relaciones o joins), rango de fechas por tabla, campos calculados y filtros. Preguntá cuál usa la empresa y traducí cada paso a su interfaz. Las fórmulas están en la sintaxis tipo SQL que usan la mayoría de las herramientas de informes en la nube; en herramientas de modelo tabular se escriben como medidas.</p>
+<h2>Paso 1. Fuentes de datos</h2>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Fuente</th>
+<th>Conector</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inversión y clics Google</td>
+<td>Google Ads</td>
+<td>Nativo</td>
+</tr>
+<tr>
+<td>Inversión y clics Meta</td>
+<td>Meta Ads</td>
+<td>Conector de terceros, herramienta de analítica social o planilla alimentada por automatización</td>
+</tr>
+<tr>
+<td>Comportamiento web</td>
+<td>GA4</td>
+<td>Nativo</td>
+</tr>
+<tr>
+<td>Contactos y oportunidades</td>
+<td>CRM</td>
+<td>Conector propio del CRM, de terceros, o planilla / base de datos alimentada por automatización</td>
+</tr>
+<tr>
+<td>Redes orgánicas</td>
+<td>Herramienta de analítica social</td>
+<td>Conector de la herramienta</td>
+</tr>
+<tr>
+<td>Datos manuales (metas, diccionarios)</td>
+<td>Google Sheets</td>
+<td>Nativo</td>
+</tr>
+</tbody>
+</table>
+<p>Reglas:
+- <strong>Renombrar los campos en la fuente</strong> con nombres limpios (<code>Costo_Meta</code>, <code>Clics_Meta</code>, <code>Consultas_CRM</code>). Evita errores de sintaxis por espacios y caracteres especiales.
+- Para planillas: no cambiar nombres ni orden de columnas; si se agregan columnas, usar "Actualizar campos" en la fuente sin borrarla.
+- Ajustar la frecuencia de actualización de cada fuente según la necesidad (no todo necesita 15 minutos).
+- Si el conector del CRM limita etapas o campos, revisar que el usuario conectado sea administrador.</p>
+<h2>Paso 2. Combinaciones (data blending) sin productos cartesianos</h2>
+<ol>
+<li><strong>Las fechas no van en "Dimensiones" de una combinación.</strong> Cada tabla define su propia fecha como <strong>campo de rango de fechas</strong> (en algunas herramientas se llama "Período" o "dimensión de fecha" de la tabla):
+   - Tablas de Ads: fecha del día (Día / Date).
+   - Contactos del CRM: fecha de última interacción.
+   - Oportunidades: fecha de creación (oportunidades nacidas) o fecha de cierre (ventas).</li>
+<li><strong>Unir siempre por dimensión,</strong> nunca por métricas: <code>Día == Date</code> entre plataformas publicitarias (combinación externa completa / full outer join) o por ID único (ID de contacto) entre tablas del CRM.</li>
+<li><strong>Incluir la dimensión de texto que se va a filtrar</strong> (nombre de campaña) dentro de cada tabla de la combinación. Si no está, el filtro por marca devuelve vacío o $0.</li>
+<li>Para cruzar inversión total con totales del CRM sin multiplicar filas, combinar a nivel de totales (sin dimensiones intermedias) o por un ID estricto.</li>
+</ol>
+<h2>Paso 3. Vistas por producto o marca</h2>
+<p>No usar filtros de página globales tipo "etiqueta contiene crucero": filtran una tabla y rompen las demás tarjetas (inversión, oportunidades).</p>
+<p>Solución: <strong>duplicar la combinación</strong> (por ejemplo "Embudo - Cruceros") y aplicar filtros internos en cada tabla:
+- Google Ads: Campaña contiene <code>crucero</code>
+- Meta Ads: Nombre de campaña contiene <code>crucero</code>
+- Contactos CRM: etiqueta contiene <code>crucero</code> (con fecha = última interacción)
+- Oportunidades CRM: nombre o pipeline contiene <code>crucero</code></p>
+<p>Esto funciona solo si la convención de nombres se respetó en todas las plataformas.</p>
+<h2>Paso 4. Fórmulas defensivas</h2>
+<p>Toda suma con <code>IFNULL</code>; toda división con denominador seguro:</p>
+<pre><code class="language-sql">-- Inversión total
+IFNULL(SUM(Costo_Google), 0) + IFNULL(SUM(Costo_Meta), 0)
+
+-- Costo por consulta (CPL, demanda viva)
+(IFNULL(SUM(Costo_Google), 0) + IFNULL(SUM(Costo_Meta), 0))
+  / CASE WHEN SUM(Consultas_CRM) &gt; 0 THEN SUM(Consultas_CRM) ELSE 1 END
+
+-- Costo por oportunidad (CPO)
+(IFNULL(SUM(Costo_Google), 0) + IFNULL(SUM(Costo_Meta), 0))
+  / CASE WHEN SUM(Oportunidades_CRM) &gt; 0 THEN SUM(Oportunidades_CRM) ELSE 1 END
+
+-- Costo por venta / CAC
+(IFNULL(SUM(Costo_Google), 0) + IFNULL(SUM(Costo_Meta), 0))
+  / CASE WHEN SUM(Ventas_CRM) &gt; 0 THEN SUM(Ventas_CRM) ELSE 1 END
+
+-- Tasa de conversión clic → consulta
+SUM(Consultas_CRM) / (IFNULL(SUM(Clics_Google), 0) + IFNULL(SUM(Clics_Meta), 0) + 0.001)
+</code></pre>
+<p>Notas:
+- Si un campo ya viene agregado por la combinación, no volver a envolverlo en <code>SUM</code> (doble agregación).
+- Campos con espacios: entre comillas invertidas (<code>`Meta Ads &gt; Cost`</code>) o, mejor, renombrados en la fuente.
+- Campañas compartidas entre marcas: dividir el costo según la regla acordada (por ejemplo, 50/50) y documentarlo.</p>
+<h2>Paso 5. Clasificación en cascada (cuando falta un dato)</h2>
+<p>Cuando un registro puede clasificarse por varias fuentes (etiqueta de la interacción actual, etiqueta histórica, pipeline), usar una tercera tabla de <strong>contactos históricos sin campo de fecha</strong> (diccionario sin filtro de fecha) unida por ID de contacto, y un campo calculado en cascada:</p>
+<pre><code class="language-sql">CASE
+  WHEN REGEXP_CONTAINS(LOWER(IFNULL(tag_actual, IFNULL(tag_historico, ''))), 'segmento_a|alias_a')
+    OR REGEXP_CONTAINS(LOWER(IFNULL(pipeline, '')), 'segmento_a')
+    THEN 'Segmento A'
+  WHEN REGEXP_CONTAINS(LOWER(IFNULL(tag_actual, IFNULL(tag_historico, ''))), '\\bpalabra\\b')
+    THEN 'Segmento B'
+  ELSE 'Otros'
+END
+</code></pre>
+<ul>
+<li>En muchas herramientas las barras invertidas dentro de un texto se duplican (<code>\\b</code>, <code>\\[</code>); probar la expresión con pocos registros.</li>
+<li>Usar límites de palabra (<code>\\b</code>) para siglas cortas: evita falsos positivos (una sigla contenida dentro de otra palabra).</li>
+</ul>
+<h2>Paso 6. Contenido del tablero</h2>
+<ol>
+<li><strong>Resumen ejecutivo:</strong> inversión, consultas, oportunidades, ventas, CPL, CPO, CAC, con comparación contra el período anterior.</li>
+<li><strong>Embudo por marca y producto:</strong> una vista por línea de negocio.</li>
+<li><strong>Por fuente/canal:</strong> Google vs. Meta vs. orgánico vs. directo.</li>
+<li><strong>Por responsable o segmento especial</strong>, si aplica.</li>
+<li><strong>Redes orgánicas:</strong> alcance, interacciones (sumando explícitamente los Reels si el conector los omite) e historias. Para métricas negativas (tasa de abandono de historias = <code>SUM(Salidas)/SUM(Alcance)</code>), invertir los colores de la comparación (rojo cuando sube).</li>
+<li>Control de fecha global y filtros por marca / producto / fuente.</li>
+</ol>
+<h2>Cómo validar</h2>
+<ul>
+<li>La inversión de un mes en el tablero coincide con la de Google Ads y Meta Ads para ese mes.</li>
+<li>Las consultas del mes coinciden con el segmento del CRM filtrado por última interacción.</li>
+<li>Al cambiar el filtro de marca, <strong>todas</strong> las tarjetas cambian (si alguna queda fija, falta la dimensión en su combinación).</li>
+<li>Ninguna tarjeta muestra "No hay datos" en un día sin inversión de una plataforma.</li>
+</ul></article><p class="fuente">Fuente: <a href="references/06-reportes-bi.md">references/06-reportes-bi.md</a></p></section><section class="modulo" id="07-automatizaciones-etl"><article><h1>Módulo 7: Automatizaciones y ETL (Fase 6)</h1>
+<p>Objetivo: eliminar cargas manuales entre planillas, CRM, plataformas publicitarias y BI, sin duplicar ni sobrescribir datos.</p>
+<p>Los pasos usan conceptos comunes a cualquier plataforma de automatización: disparador programado, lectura y escritura de planillas, nodo o paso de código (JavaScript), petición HTTP, iteración y reintentos. Los nombres de opciones entre comillas son orientativos: buscá su equivalente en la herramienta que use la empresa.</p>
+<h2>Principios de diseño</h2>
+<ol>
+<li><strong>Una columna o campo de control</strong> marca qué ya se procesó (<code>Estado = Procesado</code>). El flujo solo toma lo pendiente.</li>
+<li><strong>Actualizar siempre por identificador único</strong> (<code>row_number</code>, ID de contacto, email), nunca por la columna que se está modificando.</li>
+<li><strong>Upsert</strong> en el CRM (crear o actualizar por email), nunca solo "crear".</li>
+<li><strong>Normalizar antes de cargar:</strong> minúsculas, sin tildes, <code>trim()</code>, teléfonos solo dígitos.</li>
+<li><strong>Pedir solo lo necesario a las APIs:</strong> consultar segmentos o filtros específicos, no descargar toda la base.</li>
+<li><strong>Paginación + pausas + reintentos:</strong> <code>page_size</code> acotado (por ejemplo 100), pausa entre páginas (por ejemplo 300 ms), reintentos automáticos ("reintentar si falla") activados en pasos HTTP y de planillas.</li>
+<li><strong>Credenciales en el gestor de credenciales</strong> del orquestador, nunca escritas en nodos de código.</li>
+<li><strong>Probar con un solo registro</strong> antes de activar el flujo programado.</li>
+</ol>
+<h2>Flujo 1: Planilla → CRM (ingesta de inscriptos, clientes o pedidos)</h2>
+<pre><code>[Disparador programado] → [Planilla: leer panel de control] → [Code: filtrar pendientes + normalizar + extraer ID de planilla]
+  → [Planilla: leer filas de la planilla destino] → [Code: mapear contacto] → [HTTP: upsert en CRM]
+  → [Planilla: marcar fila del panel como &quot;Procesado&quot;]
+</code></pre>
+<p>Paso a paso:
+1. <strong>Disparador:</strong> programado (por ejemplo, cada 15 minutos o cada hora).
+2. <strong>Panel de control:</strong> planilla con una fila por lote (nombre del lote o viaje = etiqueta principal, URL de la planilla de datos, unidad de negocio, <code>Estado</code>, <code>row_number</code>).
+3. <strong>Code – pendientes y normalización:</strong>
+   ```js
+   const normalizar = s =&gt; (s || '').toString().normalize('NFD')
+     .replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();</p>
+<p>return $input.all()
+     .filter(i =&gt; i.json['Estado'] !== 'Procesado')
+     .map(i =&gt; {
+       const url = i.json['URL Planilla'] || '';
+       const m = url.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+       return { json: {
+         ...i.json,
+         etiqueta: normalizar(<code>[${i.json['Unidad']}] ${i.json['Nombre del lote']}</code>),
+         target_spreadsheet_id: m ? m[1] : null
+       }};
+     });
+   <code>``
+   Validar que la URL sea de una planilla (</code>/spreadsheets/d/<code>), no de un formulario (</code>/forms/d/<code>).
+4. **Planilla – leer datos:** ID del documento como expresión dinámica (</code>target_spreadsheet_id<code>); la pestaña **seleccionada explícitamente** o fijada por expresión (si queda como sugerencia en gris, algunas herramientas la toman como vacía y frenan el flujo).
+5. **Code – mapeo:** email</code>trim().toLowerCase()<code>, teléfono</code>replace(/[^0-9]/g, '')<code>, estado en el valor que espera la API (</code>customer<code>), etiquetas normalizadas, campos personalizados como array</code>field/value<code>.
+6. **HTTP – upsert en el CRM** (ver módulo 4).
+7. **Planilla – actualizar panel:**
+   - Columna para buscar la fila:</code>row_number<code>(nunca la columna que se está escribiendo).
+   - Valores a actualizar: **solo**</code>Estado = Procesado` (quitar del paso cualquier otro campo; si no, sobrescribe con vacíos).
+   - Opción "ejecutar una sola vez" activada si el paso viene después de procesar N registros de un mismo lote (para marcar la fila una sola vez). <strong>Desactivada</strong> si el paso itera sobre varios lotes que cada uno debe marcarse.</p>
+<h2>Flujo 2: CRM → públicos de Meta (sincronización de audiencias)</h2>
+<pre><code>[Disparador programado] → [Matriz de públicos (datos fijos o Code)] → [Code: paginar segmento + filtrar + normalizar + SHA-256]
+  → [HTTP: POST a la audiencia de Meta]
+</code></pre>
+<ol>
+<li><strong>Disparador:</strong> semanal o quincenal.</li>
+<li><strong>Matriz de públicos:</strong> un ítem por público:
+   <code>json
+   [
+     {"nombre": "[abc] clientes",         "segment_id": "{{SEG_1}}", "meta_audience_id": "{{AUD_1}}"},
+     {"nombre": "[abc] consultas vivas",  "segment_id": "{{SEG_2}}", "meta_audience_id": "{{AUD_2}}"}
+   ]</code></li>
+<li><strong>Code (ejecutar una vez por cada ítem):</strong> pagina el segmento, filtra por fecha si es un público de demanda viva y hashea.
+   ```js
+   const crypto = require('crypto');
+   const sha = v =&gt; crypto.createHash('sha256').update(v).digest('hex');
+   const MODO_MANUAL = false;       // true = carga histórica completa del segmento
+   const DIAS = 30;
+   const { segment_id, meta_audience_id } = $json;
+   const desde = Date.now() - DIAS * 864e5;</li>
+</ol>
+<p>let page = 1, filas = [];
+   while (true) {
+     const r = await this.helpers.httpRequest({   // helper HTTP de la plataforma; adaptar
+       method: 'GET',
+       url: <code>{{CRM_API}}/contacts/?segment=${segment_id}&amp;page_size=100&amp;page=${page}</code>,
+       headers: { Authorization: <code>{{AUTH_CRM}}</code> },   // desde el gestor de credenciales
+       json: true
+     });
+     for (const c of r.results || []) {
+       const fecha = new Date(c.last_contact || c.modified || 0).getTime();
+       if (!MODO_MANUAL &amp;&amp; fecha &lt; desde) continue;
+       const email = (c.emails?.[0]?.email || '').trim().toLowerCase();
+       const tel = (c.phones?.[0]?.phone || '').replace(/[^0-9]/g, '');
+       if (!email &amp;&amp; !tel) continue;
+       filas.push([email ? sha(email) : '', tel ? sha(tel) : '']);   // vacío como "", nunca null
+     }
+     if (!r.next) break;
+     page++;
+     await new Promise(res =&gt; setTimeout(res, 300));
+   }
+   return { json: { meta_audience_id, total: filas.length,
+     payload: { schema: ['EMAIL', 'PHONE'], data: filas } } };
+   <code>``
+   Ajustar los nombres de campos (</code>emails<code>,</code>phones<code>,</code>last_contact<code>) a la respuesta real del CRM; verificar con una petición de prueba. El parámetro de filtro del segmento debe devolver solo el segmento: si devuelve toda la base, el parámetro es incorrecto.
+4. **HTTP – Meta:**
+   -</code>POST https://graph.facebook.com/{{VERSION}}/{{ $json.meta_audience_id }}/users<code>- Header:</code>Authorization: Bearer {{TOKEN_USUARIO_SISTEMA}}<code>(desde credenciales)
+   - Body:</code>{ "payload": {{ JSON.stringify($json.payload) }} }<code>- Lotes de hasta 10.000 filas por petición. Para reemplazar el contenido completo del público en lugar de agregar, usar el endpoint de reemplazo (</code>/usersreplace<code>) según la documentación vigente.
+   - **Propagar</code>meta_audience_id` en la salida del nodo Code:** si no, llega vacío al HTTP y Meta responde que el objeto no existe.</p>
+<p>Equivalente en Google Ads: Customer Match por API de Google Ads o planilla programada.</p>
+<h2>Flujo 3 (opcional): Conversiones offline a Meta / Google</h2>
+<p>Disparador: oportunidad ganada en el CRM (webhook) → normalizar y hashear email/teléfono → <code>POST /{{PIXEL_ID}}/events</code> (Meta CAPI) con <code>event_name: "Purchase"</code>, <code>action_source: "system_generated"</code>, <code>value</code>, <code>currency</code>, <code>event_id</code> = ID de la oportunidad. Para Google Ads, subida de conversiones por <code>gclid</code> o por datos de usuario hasheados.</p>
+<h2>Flujo 4 (opcional): Auditoría de calidad comercial con IA</h2>
+<p>Extraer las conversaciones o notas del CRM, pasarlas por un nodo LLM con criterios definidos (tiempo de primera respuesta, calidad de atención, seguimiento) y devolver un semáforo (verde/amarillo/rojo) más un puntaje que se escribe en una planilla o tabla leída por el tablero. Cuidar la privacidad: no enviar datos sensibles que no hagan falta.</p>
+<h2>Flujo 5 (opcional): BI sin conectores pagos</h2>
+<p>Extraer datos de una API (CRM, Meta Ads) a una planilla o base de datos con una ejecución diaria, para que el BI los lea con conector nativo.</p>
+<h2>Errores frecuentes en plataformas de automatización</h2>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Causa</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Parameter "Sheet" is required</code></td>
+<td>Pestaña en estado de sugerencia (gris)</td>
+<td>Seleccionarla activamente o fijarla por expresión</td>
+</tr>
+<tr>
+<td>El número de fila llega como <code>"=2"</code></td>
+<td>Se escribió <code>=</code> delante de <code>{{ }}</code> con el modo expresión activo</td>
+<td>Quitar el <code>=</code></td>
+</tr>
+<tr>
+<td>La actualización de fila no cambia nada</td>
+<td>La columna de búsqueda es la misma que se escribe</td>
+<td>Usar <code>row_number</code></td>
+</tr>
+<tr>
+<td>Se borran datos de la planilla</td>
+<td>Campos vacíos en los valores a actualizar</td>
+<td>Dejar solo la columna a modificar</td>
+</tr>
+<tr>
+<td>Solo se procesa el primer lote</td>
+<td>"Ejecutar una sola vez" activado dentro de una iteración</td>
+<td>Desactivarlo</td>
+</tr>
+<tr>
+<td>Error 500, timeouts</td>
+<td>Descarga masiva sin paginación o bucles autorreferenciales</td>
+<td>Consultar segmentos, paginar, pausas, reintentos</td>
+</tr>
+<tr>
+<td>503 intermitente de Google</td>
+<td>Cortes temporales de la API</td>
+<td>Reintentos automáticos</td>
+</tr>
+<tr>
+<td>Meta 400 / "does not exist"</td>
+<td>ID vacío, token con salto de línea o activos sin asignar</td>
+<td>Propagar el ID, limpiar el token, asignar activos al usuario del sistema</td>
+</tr>
+<tr>
+<td>Meta rechaza el JSON</td>
+<td>Valores <code>null</code> en <code>data</code></td>
+<td>Enviar <code>""</code></td>
+</tr>
+<tr>
+<td><code>invalid syntax</code> en expresiones</td>
+<td>Operadores modernos (por ejemplo <code>?.</code>) en campos de expresión</td>
+<td>Mover la lógica a un nodo Code</td>
+</tr>
+</tbody>
+</table></article><p class="fuente">Fuente: <a href="references/07-automatizaciones-etl.md">references/07-automatizaciones-etl.md</a></p></section><section class="modulo" id="08-errores-checklist"><article><h1>Módulo 8: Errores frecuentes y control (Fase 7)</h1>
+<p>Catálogo de fallas reales, con síntoma, causa y solución. Antes de publicar cualquier cambio, pasar <code>templates/checklist-publicacion.md</code>.</p>
+<h2>Tracking web</h2>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Causa</th>
+<th>Solución</th>
+<th>Prevención</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sesiones o eventos duplicados, métricas infladas, errores 503</td>
+<td>Scripts de GA4/Píxel pegados en el HTML + GTM; varios contenedores; propiedades viejas activas</td>
+<td>Eliminar código manual, un solo contenedor por dominio, una propiedad por sitio</td>
+<td>Auditoría de código fuente antes de implementar</td>
+</tr>
+<tr>
+<td>Formularios sin conversiones</td>
+<td>Mensaje AJAX sin cambio de URL, iframe de terceros, script del formulario roto</td>
+<td>Redirección a página de gracias propia o evento en dataLayer</td>
+<td>Probar cada formulario en GTM Preview</td>
+</tr>
+<tr>
+<td>Eventos de Meta raros o sin datos</td>
+<td><code>fbq('track', 'NombreInventado')</code>; texto en <code>value</code></td>
+<td><code>trackCustom</code> para personalizados; parámetros de marca en campos personalizados</td>
+<td>Usar eventos estándar siempre que existan</td>
+</tr>
+<tr>
+<td>Conversiones modeladas en cero, avisos en Ads</td>
+<td>Banner de cookies sin Consent Mode</td>
+<td>Consent Mode v2 con default <code>denied</code> antes de GTM</td>
+<td>Revisar la pestaña Consent en Preview</td>
+</tr>
+<tr>
+<td>Clics en redes no medibles</td>
+<td>Enlaces con <code>href="#"</code></td>
+<td>Enlaces reales</td>
+<td>Revisión de plantillas</td>
+</tr>
+<tr>
+<td>Parámetros invisibles en informes de GA4</td>
+<td>No registrados como dimensiones personalizadas</td>
+<td>Registrarlos en Administrar → Definiciones personalizadas</td>
+<td>Incluirlo en el paso de publicación</td>
+</tr>
+<tr>
+<td>GTM: "No se encontró etiqueta de Google" / "Requiere atención"</td>
+<td>Falta la Etiqueta de Google con <code>AW-</code></td>
+<td>Crearla en All Pages</td>
+<td>Incluirla en la capa base</td>
+</tr>
+<tr>
+<td>Etiqueta de Ads no funciona</td>
+<td>Se puso <code>AW-</code> en el ID de una etiqueta de conversión o remarketing</td>
+<td>Solo el número en esas etiquetas; <code>AW-</code> solo en la Etiqueta de Google</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Conversión de Ads "inactiva" aunque la etiqueta dispara</td>
+<td>No hubo clics en anuncios (sin campañas activas)</td>
+<td>Ninguna: se activa con el primer lead que llega desde un anuncio</td>
+<td>Verificar con Tag Assistant y "Última detección"</td>
+</tr>
+<tr>
+<td>No se puede pasar una conversión vieja a secundaria</td>
+<td>Es la única principal del objetivo o la usa una campaña</td>
+<td>Crear primero la nueva principal; revisar objetivos de campaña</td>
+<td>—</td>
+</tr>
+<tr>
+<td>No aparece la opción de conversión de sitio web</td>
+<td>El asistente fuerza detección automática o importación</td>
+<td>Camino manual (módulo 2)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Clics en botones de un motor externo no se miden</td>
+<td>Los botones son <code>div</code>, no enlaces</td>
+<td>Usar los eventos del dataLayer del motor</td>
+<td>Mapear el motor con un agente de IA</td>
+</tr>
+<tr>
+<td>Las reservas del motor no aparecen en GA4 ni en Ads, aunque el motor "manda datos"</td>
+<td>El motor usa eventos propios que las plataformas no interpretan</td>
+<td>Traducirlos en GTM a eventos estándar (módulo 3, paso 5b)</td>
+<td>Tabla de traducción en el plan de medición</td>
+</tr>
+<tr>
+<td>Valor de compra en cero o vacío</td>
+<td><code>value</code> llega como texto o con símbolos</td>
+<td>Variable JS que lo convierte a número</td>
+<td>Revisar el dataLayer real antes de configurar</td>
+</tr>
+<tr>
+<td>La página de gracias del motor da 404</td>
+<td>El proveedor nunca la creó</td>
+<td>Pedírsela al proveedor</td>
+<td>Incluirla en el pedido único</td>
+</tr>
+<tr>
+<td>Lead duplicado en Meta</td>
+<td>Píxel y CAPI sin el mismo <code>event_id</code></td>
+<td>Variable Event ID compartida</td>
+<td>Probar eventos tras cada cambio</td>
+</tr>
+<tr>
+<td>Dos píxeles "peleándose"</td>
+<td>Plantilla de CAPI con envío de navegador e inicialización activados</td>
+<td>Dejar solo "Send server event"</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2>CRM</h2>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Causa</th>
+<th>Solución</th>
+<th>Prevención</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cientos de etiquetas sucias o numéricas</td>
+<td>Etiquetado automático por URL o por ID de campaña de Meta; carga sin normalizar</td>
+<td>Fusionar en maestras, apagar el etiquetado automático, workflow que borra basura</td>
+<td>Vocabulario cerrado + normalización en código</td>
+</tr>
+<tr>
+<td><code>[ABC] Brasil 2026</code> ≠ <code>[abc] brasil 2026</code></td>
+<td>Mayúsculas, tildes, espacios</td>
+<td><code>toLowerCase()</code>, <code>trim()</code>, quitar tildes antes de cargar</td>
+<td>Filtrar siempre con "contiene"</td>
+</tr>
+<tr>
+<td>Contactos cargados como "Lead frío"</td>
+<td>Valor de estado traducido (<code>cliente</code> en lugar de <code>customer</code>)</td>
+<td>Usar los valores de la API</td>
+<td>Leer la documentación de la API</td>
+</tr>
+<tr>
+<td>Contactos duplicados</td>
+<td>Alta sin upsert</td>
+<td>Upsert por email</td>
+<td>—</td>
+</tr>
+<tr>
+<td>La cantidad de etiquetas no baja después de limpiar</td>
+<td>Se desasociaron en lugar de fusionarse (quedan vacías)</td>
+<td>Fusionar en la maestra</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Etiquetas de anuncios sin marca identificable</td>
+<td>La integración etiqueta por ID</td>
+<td>Segmento cruzado con otra etiqueta u origen; si no, etiqueta genérica</td>
+<td>Etiquetar por nombre de campaña ("efecto espejo")</td>
+</tr>
+<tr>
+<td>La automatización no puede filtrar "contiene"</td>
+<td>Limitación del CRM</td>
+<td>Un disparador por etiqueta, todos a la misma acción</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2>Seguridad</h2>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Causa</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Token o clave visible en un chat, documento o planilla</td>
+<td>Se pegó para "tenerlo a mano"</td>
+<td>Revocarlo y generar uno nuevo; guardarlo solo en el gestor de credenciales</td>
+</tr>
+</tbody>
+</table>
+<h2>Reportes / BI</h2>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Causa</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"No hay datos" en tarjetas</td>
+<td>Suma con un <code>NULL</code> (día sin gasto en una plataforma)</td>
+<td><code>IFNULL(campo, 0)</code> en toda métrica</td>
+</tr>
+<tr>
+<td>Montos duplicados o triplicados</td>
+<td>Producto cartesiano: varios calendarios en una combinación o join cruzado sin ID</td>
+<td>Fecha solo como rango de fechas de cada tabla; unir por <code>Día == Date</code> o por ID</td>
+</tr>
+<tr>
+<td>Filtro por marca vacío o $0</td>
+<td>La combinación no incluye la dimensión de campaña</td>
+<td>Agregar el nombre de campaña en cada tabla</td>
+</tr>
+<tr>
+<td>Informe destruido</td>
+<td>Condición de unión sobre métricas (<code>Costo == Costo</code>)</td>
+<td>Unir por dimensiones</td>
+</tr>
+<tr>
+<td><code>Syntax error: Expected ')' but got identifier</code></td>
+<td>Nombres con espacios o caracteres especiales tipeados a mano</td>
+<td>Comillas invertidas, renombrar en la fuente o arrastrar el campo</td>
+</tr>
+<tr>
+<td>Error de agregación</td>
+<td><code>SUM()</code> sobre un campo ya agregado</td>
+<td>Quitar el <code>SUM</code></td>
+</tr>
+<tr>
+<td>Consultas del tablero muy por debajo de lo que ve el equipo comercial</td>
+<td>Se mide por fecha de creación del contacto</td>
+<td>Medir consultas por última interacción</td>
+</tr>
+<tr>
+<td>Registros clasificados como "Otros"</td>
+<td>La tabla viva no tiene la etiqueta en ese período</td>
+<td>Tabla histórica sin filtro de fecha + cálculo en cascada</td>
+</tr>
+<tr>
+<td>Falsos positivos en clasificación</td>
+<td>Regex con siglas cortas sin límites de palabra</td>
+<td><code>\\bsigla\\b</code></td>
+</tr>
+<tr>
+<td>Filtro de página rompe otras tarjetas</td>
+<td>El filtro aplica a una sola tabla</td>
+<td>Duplicar la combinación con filtros internos</td>
+</tr>
+<tr>
+<td>Interacciones subcontadas</td>
+<td>El conector omite Reels</td>
+<td>Sumar Reels explícitamente con <code>IFNULL</code></td>
+</tr>
+<tr>
+<td>Historias duplicadas</td>
+<td>Sin ID único de historia</td>
+<td>Clave compuesta (<code>CONCAT(Fecha, Miniatura)</code>) con recuento distinto</td>
+</tr>
+</tbody>
+</table>
+<h2>Automatizaciones</h2>
+<p>Ver tabla de errores del módulo 7.</p>
+<h2>Públicos</h2>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Causa</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Público de CRM muy chico</td>
+<td>Datos sin normalizar antes del hash; pocos teléfonos con código de país</td>
+<td>Normalizar; agregar código de país</td>
+</tr>
+<tr>
+<td>Se paga por clientes en prospección</td>
+<td>Falta la exclusión</td>
+<td>Excluir siempre <code>[abc] clientes</code></td>
+</tr>
+<tr>
+<td>El público no coincide con el tablero</td>
+<td>Regla o fecha distinta</td>
+<td>Misma regla y misma fecha (última interacción, 30 días) en ambos</td>
+</tr>
+</tbody>
+</table>
+<h2>Reglas de cuidado del dato (resumen)</h2>
+<ol>
+<li>Un contenedor por dominio, nada pegado en el HTML.</li>
+<li>Prefijo de marca y vocabulario cerrado en todo.</li>
+<li>Normalizar en código antes de cargar.</li>
+<li>Filtrar con "contiene".</li>
+<li>Cada métrica con su fecha: consultas por última interacción, nacimientos por creación, ventas por fecha de cierre.</li>
+<li>Unir por dimensiones o IDs, nunca por métricas; fecha como rango de cada tabla.</li>
+<li><code>IFNULL</code> en toda suma, denominador seguro en toda división.</li>
+<li>Deduplicar: <code>event_id</code>, upsert, columna de control.</li>
+<li>Hash SHA-256 y consentimiento para datos personales.</li>
+<li>Validar en vista previa y documentar cada publicación.</li>
+</ol></article><p class="fuente">Fuente: <a href="references/08-errores-checklist.md">references/08-errores-checklist.md</a></p></section><section class="modulo" id="archivos"><article><h1>Plantillas y ejemplos</h1><ul><li><a href="examples/caso-turismo-multimarca.md">examples/caso-turismo-multimarca.md</a></li><li><a href="templates/checklist-publicacion.md">templates/checklist-publicacion.md</a></li><li><a href="templates/convencion-de-nombres.md">templates/convencion-de-nombres.md</a></li><li><a href="templates/plan-de-medicion.md">templates/plan-de-medicion.md</a></li><li><a href="templates/prompts-agentes-ia.md">templates/prompts-agentes-ia.md</a></li></ul></article></section>
+<footer>Versión 1.0.0 · Formato abierto Agent Skills (SKILL.md) · Para IA: <a href="https://agucorrea.github.io/skills/llms.txt">llms.txt</a></footer>
+</div></body></html>

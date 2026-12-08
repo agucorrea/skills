@@ -1,0 +1,48 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   TEMA DE MARCA · {{marca}} · {{temporada o versión}}
+   Todo lo estético vive acá. Las plantillas solo usan estas variables.
+   Para una temporada nueva: copiar esta carpeta, cambiar valores y
+   cambiar la línea de temas/activo.css. Las rutas url() son relativas a este archivo.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wght@700;800;900&display=block');
+
+:root {
+  --tema-nombre: "{{temporada}}";
+
+  /* Tipografías */
+  --fuente-titulo: 'Archivo', 'Arial Black', system-ui, sans-serif;
+  --fuente-texto: 'Inter', system-ui, sans-serif;
+  --peso-titulo: 800;
+  --peso-texto: 400;
+  --mayusculas-titulo: uppercase;
+
+  /* Paleta (roles, no colores) */
+  --color-marca: #0383F2;
+  --color-marca-oscuro: #0266BD;
+  --color-acento: #FF6600;        /* uso restringido: documentar en la guía */
+  --fondo-0: #0B0B0F;
+  --fondo-1: #17181D;
+  --fondo-claro: #F4F5F7;
+  --texto: #FFFFFF;
+  --texto-suave: rgba(255, 255, 255, .82);
+  --texto-tenue: rgba(255, 255, 255, .55);
+  --texto-oscuro: #17181D;
+
+  /* Formas */
+  --radio: 18px;
+  --radio-chico: 10px;
+  --sombra: 0 12px 32px rgba(0, 0, 0, .25);
+
+  /* Márgenes seguros por familia de formato */
+  --seguro-post-x: 64px;
+  --seguro-post-y: 48px;
+  --seguro-169-x: 96px;
+  --seguro-169-y: 54px;
+}
+
+/* Imágenes del tema: se declaran en reglas de ESTE archivo para que las rutas
+   url() se resuelvan relativas a la carpeta del tema y no a la plantilla.
+   Las plantillas solo usan las clases. */
+.tema-logo        { background: url("logo-blanco.svg") left top / contain no-repeat; }
+.tema-logo-claro  { background: url("logo-color.svg") left top / contain no-repeat; }

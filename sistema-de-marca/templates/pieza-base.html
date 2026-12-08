@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!--
+Plantilla base · Placa 1080 × 1350 (post vertical)
+Campos (todos tienen que llegar; los opcionales como ""):
+  {{titulo}}       protagonista, hasta 3 líneas (se achica solo)
+  {{texto}}*       opcional, hasta 3 líneas
+  {{etiqueta}}*    opcional: "Novedad", "Tip", "En vivo"…
+  {{cta}}*         opcional: texto exacto del CTA de la guía
+  {{imagen}}       URL o data URL (foto o fondo generado con IA, sin textos ni logos)
+  {{imagen_pos}}   encuadre CSS: "center 30%"
+  {{firma}}        dominio o firma del pie
+- Los opcionales se repiten en un atributo data- para ocultarlos con CSS si llegan vacíos.
+- El elemento raíz tiene data-marco: el render recorta por ahí.
+- Al terminar de ajustar los textos, marca <html data-listo>: esperar ese atributo antes de capturar.
+- Colores y fuentes salen del tema; los valores después de la coma son solo de respaldo.
+-->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../tema/tema.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; background: transparent; }
+  .marco {
+    position: relative; width: 1080px; height: 1350px; overflow: hidden;
+    background: var(--fondo-0, #0B0B0F); color: var(--texto, #fff);
+    font-family: var(--fuente-texto, system-ui, sans-serif);
+  }
+  .foto { position: absolute; inset: 0 0 520px 0; }
+  .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .foto::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 55%, var(--fondo-0, #0B0B0F)); }
+  .logo { position: absolute; top: var(--seguro-post-y, 48px); left: var(--seguro-post-x, 64px);
+    width: 240px; height: 110px; }
+  .panel { position: absolute; left: var(--seguro-post-x, 64px); right: var(--seguro-post-x, 64px);
+    top: 640px; bottom: 150px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .bloque { display: flex; flex-direction: column; gap: 22px; }
+  .etiqueta { align-self: flex-start; padding: 10px 22px; border-radius: 999px;
+    background: var(--color-marca, #0383F2); font-weight: 700; font-size: 28px; letter-spacing: .02em; }
+  .titulo { font-family: var(--fuente-titulo, system-ui, sans-serif); font-weight: var(--peso-titulo, 800);
+    text-transform: var(--mayusculas-titulo, none); line-height: 1.02; font-size: 96px; overflow-wrap: anywhere; }
+  .texto { font-size: 36px; line-height: 1.3; color: var(--texto-suave, rgba(255,255,255,.82)); }
+  .cta { align-self: flex-start; padding: 16px 30px; border-radius: var(--radio-chico, 10px);
+    background: var(--texto, #fff); color: var(--texto-oscuro, #17181D); font-weight: 700; font-size: 32px; }
+  .pie { position: absolute; left: var(--seguro-post-x, 64px); right: var(--seguro-post-x, 64px);
+    bottom: var(--seguro-post-y, 48px); height: 60px; display: flex; align-items: center;
+    justify-content: flex-end; font-size: 28px; color: var(--texto-tenue, rgba(255,255,255,.55)); }
+  /* Opcionales vacíos: no se muestran ni dejan hueco */
+  [data-etiqueta=""], [data-texto=""], [data-cta=""] { display: none; }
+</style>
+</head>
+<body>
+<div class="marco" data-marco>
+  <div class="foto"><img src="{{imagen}}" alt="" style="object-position: {{imagen_pos}}"></div>
+  <div class="logo tema-logo" role="img" aria-label="Logo"></div>
+  <div class="panel"><div class="bloque">
+    <div class="etiqueta" data-etiqueta="{{etiqueta}}">{{etiqueta}}</div>
+    <div class="titulo">{{titulo}}</div>
+    <div class="texto" data-texto="{{texto}}">{{texto}}</div>
+    <div class="cta" data-cta="{{cta}}">{{cta}}</div>
+  </div></div>
+  <div class="pie">{{firma}}</div>
+</div>
+<script>
+/* Achica el título y después el texto hasta que todo entra en el panel. Nunca recorta. */
+(function () {
+  var TITULO = [96, 56], TEXTO = [36, 28];   // [máximo, mínimo] en px
+  function entra() {
+    var panel = document.querySelector('.panel'), bloque = document.querySelector('.bloque');
+    if (bloque.getBoundingClientRect().height > panel.clientHeight + .5) return false;
+    var t = document.querySelector('.titulo');
+    return t.scrollWidth <= t.clientWidth + 1;
+  }
+  function correr() {
+    var titulo = document.querySelector('.titulo'), texto = document.querySelector('.texto'), s;
+    titulo.style.fontSize = TITULO[0] + 'px'; texto.style.fontSize = TEXTO[0] + 'px';
+    if (!entra()) for (s = TITULO[0]; s >= TITULO[1]; s -= 2) { titulo.style.fontSize = s + 'px'; if (entra()) break; }
+    if (!entra()) for (s = TEXTO[0]; s >= TEXTO[1]; s--) { texto.style.fontSize = s + 'px'; if (entra()) break; }
+    document.documentElement.setAttribute('data-listo', '');
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(correr); else correr();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# {{Nombre del directorio}}
+
+> Guías de marca en Markdown para asistentes de IA. Cada marca tiene su archivo marca.md con nombre, logo, colores, tipografía y voz.
+
+## Marcas
+
+- [{{Marca}}](https://{{sitio}}/{{marca}}/marca.md): {{qué es, en una línea}}
+- [{{Marca}} · Campaña {{nombre}}](https://{{sitio}}/{{marca}}/campanas/{{nombre}}/campana.md): "{{concepto}}". Hereda la guía institucional y documenta solo lo que cambia.
+
+## Plantillas
+
+- [{{Marca}} · {{Plantilla}}](https://{{sitio}}/{{marca}}/plantillas/{{archivo}}.html): {{ancho}} × {{alto}}. Datos: `{{campo}}`, `{{campo}}`* (opcional). Vista previa: https://{{sitio}}/{{marca}}/ejemplos/{{archivo}}.png

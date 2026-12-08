@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de marca para personas y para IAs · Skills de marketing</title>
+<meta name="description" content="Crear y mantener el sistema de diseño de una marca: guía en Markdown y web, logos, paleta, tipografías, voz, formatos con zonas seguras, plantillas HTML con render automático, imágenes con IA sin logos inventados, campañas que heredan y directorio con llms.txt.">
+<style>
+:root{--bg:#f4f4f4;--fg:#121c25;--card:#fff;--muted:#5a6670;--line:rgba(18,28,37,.15);--acc:#0b63ce;--code:#eef1f4}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1a1a;--fg:#f2f2f2;--card:#232323;--muted:#a9b0b6;--line:rgba(255,255,255,.12);--acc:#6cb0ff;--code:#2c2c2c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+a{color:var(--acc)}
+.wrap{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+h1{margin:0 0 8px;line-height:1.15}
+p.lead{margin:0 0 28px;color:var(--muted)}
+ul.lista{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+ul.lista>li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+ul.lista h2{margin:0 0 4px;font-size:20px}
+ul.lista p{margin:0 0 10px;color:var(--muted);font-size:15px}
+.links a{margin-right:16px;font-weight:bold;display:inline-block}
+.tags{margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--muted)}
+.caja{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 24px}
+.caja h2{margin:0 0 8px;font-size:18px}
+.caja table{border-collapse:collapse;width:100%;font-size:14.5px}
+.caja td{border-top:1px solid var(--line);padding:8px 8px 8px 0;vertical-align:top}
+.caja td:first-child{font-weight:bold;white-space:nowrap;padding-right:16px}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto}
+pre code{background:none;padding:0}
+article table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+article h1{font-size:26px;margin-top:8px}
+article h2{border-top:1px solid var(--line);padding-top:16px}
+nav.indice{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 20px;margin:0 0 24px}
+nav.indice ol{margin:6px 0 0;padding-left:20px}
+section.modulo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 24px 16px;margin:0 0 18px}
+.fuente{font-size:13px;color:var(--muted);margin:8px 0 0}
+footer{margin-top:32px;font-size:14px;color:var(--muted)}
+</style></head><body><div class="wrap">
+<p><a href="../">← Skills de marketing</a></p>
+<h1>Sistema de marca para personas y para IAs</h1>
+<p class="lead">Crear y mantener el sistema de diseño de una marca: guía en Markdown y web, logos, paleta, tipografías, voz, formatos con zonas seguras, plantillas HTML con render automático, imágenes con IA sin logos inventados, campañas que heredan y directorio con llms.txt.</p>
+<div class="tags"><span>marca</span><span>design system</span><span>plantillas</span><span>redes sociales</span><span>imágenes con IA</span><span>llms.txt</span></div>
+<p class="links"><a href="../descargas/sistema-de-marca.zip">Descargar .zip</a><a href="../descargas/sistema-de-marca.plugin">Plugin para Claude</a><a href="SKILL.md">SKILL.md</a><a href="https://github.com/agucorrea/skills/tree/main/sistema-de-marca">Ver en GitHub</a></p>
+<div class="caja"><h2>Cómo usarlo</h2><table><tr><td>Claude (web, escritorio)</td><td>Bajá <a href="../descargas/sistema-de-marca.plugin">sistema-de-marca.plugin</a> y subilo en Configuración → Plugins → Agregar → Subir plugin. O bajá el <a href="../descargas/sistema-de-marca.zip">.zip</a> y subilo en la sección de Skills.</td></tr><tr><td>Claude Code</td><td>Descomprimí el .zip en <code>~/.claude/skills/</code> (personal) o en <code>.claude/skills/</code> del proyecto.</td></tr><tr><td>Codex (OpenAI)</td><td>Descomprimí el .zip en <code>~/.codex/skills/</code>.</td></tr><tr><td>GitHub Copilot / VS Code</td><td>Descomprimí el .zip en <code>.github/skills/</code> del repositorio.</td></tr><tr><td>Gemini CLI</td><td>Descomprimí el .zip en <code>.gemini/skills/</code>.</td></tr><tr><td>Otras herramientas con SKILL.md</td><td>Copiá la carpeta del .zip en el directorio de skills que indique la herramienta: el formato es el mismo.</td></tr><tr><td>ChatGPT, Gemini u otros asistentes</td><td>Pegá el contenido de <a href="https://agucorrea.github.io/skills/sistema-de-marca/SKILL.md">SKILL.md</a> en las instrucciones (GPT, Gem, proyecto) y subí los archivos del .zip como conocimiento. Con acceso web, alcanza con pasarle la URL de esta página o del <a href="https://agucorrea.github.io/skills/llms.txt">llms.txt</a>.</td></tr></table></div>
+<nav class="indice"><strong>Contenido</strong><ol><li><a href="#skill">Resumen y forma de trabajo</a></li><li><a href="#01-relevamiento">Módulo 1: Relevamiento</a></li><li><a href="#02-guia-marca-md">Módulo 2: La guía de marca (`marca.md`)</a></li><li><a href="#03-logos">Módulo 3: Logos</a></li><li><a href="#04-tema-y-tokens">Módulo 4: Tema y tokens de diseño</a></li><li><a href="#05-formatos-y-plantillas">Módulo 5: Formatos, zonas seguras y plantillas HTML</a></li><li><a href="#06-imagenes-con-ia">Módulo 6: Imágenes generadas con IA</a></li><li><a href="#07-campanas">Módulo 7: Campañas</a></li><li><a href="#08-publicacion-y-directorio">Módulo 8: Publicación, directorio y automatización</a></li><li><a href="#09-checklist-y-errores">Módulo 9: Checklist y errores frecuentes</a></li><li><a href="#archivos">Plantillas y ejemplos</a></li></ol></nav>
+<section class="modulo" id="skill"><article><h1>Sistema de marca para personas y para IAs</h1>
+<p>Ayudás a construir el <strong>sistema de diseño de una marca</strong> de forma que lo puedan usar tanto un diseñador como un asistente de IA o un servidor que genera piezas automáticamente. El resultado no es un manual en PDF: es un conjunto de archivos vivos, públicos o privados, que cualquier IA puede leer por URL y que producen piezas consistentes sin intervención manual.</p>
+<h2>Principios</h2>
+<ol>
+<li><strong>Una sola fuente de verdad, en texto.</strong> La guía de marca vive en un <code>marca.md</code> que leen las IAs; la versión web se genera o se mantiene a partir de él. Nada importante queda solo en una imagen o en un PDF.</li>
+<li><strong>Valores exactos, no adjetivos.</strong> "Azul <code>#0383F2</code>", "Inter 400–700", "64 px a los costados". Nunca "un azul vibrante" o "márgenes generosos".</li>
+<li><strong>Cada valor tiene un rol.</strong> Un color, una fuente o un logo sin regla de uso termina mal usado.</li>
+<li><strong>La IA nunca dibuja logos ni textos.</strong> Genera solo escenas o fondos con zonas libres; los logos reales y los textos se superponen después.</li>
+<li><strong>Lo estético separado de lo estructural.</strong> El tema (colores, fuentes, fondos) cambia por temporada o campaña; las plantillas (posiciones y tamaños) no se tocan.</li>
+<li><strong>Las campañas heredan.</strong> Una campaña documenta solo lo que cambia; todo lo demás vale de la guía institucional.</li>
+<li><strong>No inventar datos.</strong> Nombres, horarios, precios, CTA y links se copian de la guía o de la fuente oficial. Si falta un dato, se pide.</li>
+</ol>
+<h2>Arquitectura del sistema</h2>
+<pre><code>marca/
+├── marca.md            Guía de marca para IAs (fuente de verdad)
+├── index.html          Versión web de la guía para personas
+├── logos/              Logos oficiales en SVG y PNG, por versión y color
+├── tema/ (o temas/)    Variables de diseño: tema.css, fondos, íconos (uno por temporada si aplica)
+├── plantillas/         Piezas HTML de tamaño fijo con campos {{campo}}
+├── ejemplos/           Vistas previas PNG y plantillas ya rellenadas
+├── herramientas/       Script de render (HTML → PNG) y generadores
+└── campanas/&lt;nombre&gt;/  campana.md + index.html de cada campaña
+directorio/
+├── index.html          Índice de todas las marcas
+└── llms.txt            Índice para IAs con links a cada marca.md
+</code></pre>
+<h2>Cómo trabajar</h2>
+<ol>
+<li><strong>Ubicá el punto de partida:</strong> marca nueva, marca existente sin documentar, guía existente para ordenar, o una pieza o campaña puntual. Leé solo el módulo de la fase que corresponda.</li>
+<li><strong>Relevá antes de definir</strong> (módulo 1): sitio, CSS, logos, piezas publicadas. Lo que ya existe y funciona se documenta; no se reinventa.</li>
+<li><strong>Escribí la guía con la estructura del módulo 2</strong> y la plantilla <code>templates/marca.md</code>.</li>
+<li><strong>Pedí los archivos reales</strong> (logos, fuentes, fotos). Si no los hay, dejá el hueco marcado; no los dibujes ni los describas como si existieran.</li>
+<li><strong>Validá cada entregable</strong> con la checklist del módulo 9 antes de publicar.</li>
+</ol>
+<h2>Fases y módulos</h2>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Entregable</th>
+<th>Módulo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Relevamiento</td>
+<td>Inventario de activos y valores extraídos</td>
+<td><code>references/01-relevamiento.md</code></td>
+</tr>
+<tr>
+<td>2. Guía de marca</td>
+<td><code>marca.md</code> completo</td>
+<td><code>references/02-guia-marca-md.md</code></td>
+</tr>
+<tr>
+<td>3. Logos</td>
+<td>Versiones, colores, archivos y reglas</td>
+<td><code>references/03-logos.md</code></td>
+</tr>
+<tr>
+<td>4. Tema y tokens</td>
+<td><code>tema.css</code> con variables; temporadas</td>
+<td><code>references/04-tema-y-tokens.md</code></td>
+</tr>
+<tr>
+<td>5. Formatos y plantillas</td>
+<td>Plantillas HTML con campos y zonas seguras</td>
+<td><code>references/05-formatos-y-plantillas.md</code></td>
+</tr>
+<tr>
+<td>6. Imágenes con IA</td>
+<td>Proceso y prompts base</td>
+<td><code>references/06-imagenes-con-ia.md</code></td>
+</tr>
+<tr>
+<td>7. Campañas</td>
+<td><code>campana.md</code> que hereda</td>
+<td><code>references/07-campanas.md</code></td>
+</tr>
+<tr>
+<td>8. Publicación</td>
+<td>Versión web, directorio, <code>llms.txt</code>, render automático</td>
+<td><code>references/08-publicacion-y-directorio.md</code></td>
+</tr>
+<tr>
+<td>9. Control</td>
+<td>Checklist y errores frecuentes</td>
+<td><code>references/09-checklist-y-errores.md</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Plantillas incluidas</h2>
+<ul>
+<li><code>templates/marca.md</code>: esqueleto de la guía con todas las secciones.</li>
+<li><code>templates/campana.md</code>: esqueleto de una campaña que hereda.</li>
+<li><code>templates/llms.txt</code>: índice para IAs.</li>
+<li><code>templates/tema.css</code>: variables de diseño base.</li>
+<li><code>templates/pieza-base.html</code>: plantilla 1080×1350 con campos, opcionales que se ocultan, ajuste de texto y señal <code>data-listo</code>.</li>
+<li><code>templates/render.js</code>: rellena plantillas y genera PNG con Chromium.</li>
+</ul>
+<h2>Ejemplos reales</h2>
+<p>Un directorio público construido con este método, con guías de un programa de radio, una emisora y un producto digital (incluida una campaña que hereda), temas por temporada y plantillas con render automático: https://agucorrea.github.io/plantillas/ (índice para IAs: https://agucorrea.github.io/plantillas/llms.txt).</p>
+<h2>Cuando te pidan una pieza con una marca que ya tiene sistema</h2>
+<ol>
+<li>Leé su <code>marca.md</code> (y el <code>campana.md</code> si hay campaña activa) <strong>antes</strong> de escribir o diseñar.</li>
+<li>Usá el nombre, los CTA, los hashtags y los links tal cual figuran.</li>
+<li>Elegí formato, logo y zona segura según las tablas de la guía.</li>
+<li>Si hay plantilla para esa pieza, completá sus campos en lugar de diseñar de cero.</li>
+<li>Si generás una imagen con IA, seguí el proceso del módulo 6.</li>
+<li>Si la guía no dice algo, preguntá o marcá la duda; no completes con supuestos.</li>
+</ol></article><p class="fuente">Fuente: <a href="SKILL.md">SKILL.md</a></p></section><section class="modulo" id="01-relevamiento"><article><h1>Módulo 1: Relevamiento</h1>
+<p>Objetivo: reunir lo que la marca ya tiene y extraer valores exactos antes de escribir la guía.</p>
+<h2>Paso 1. Fuentes a revisar</h2>
+<table>
+<thead>
+<tr>
+<th>Fuente</th>
+<th>Qué extraer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sitio web</td>
+<td>Variables CSS (<code>--primary-color</code>, etc.), fuentes cargadas (Google Fonts u otras), radios, sombras, botones, <code>theme-color</code></td>
+</tr>
+<tr>
+<td>Archivos de logo</td>
+<td>Todas las versiones existentes, formato (SVG, PNG, AI, PDF), proporciones, colores</td>
+</tr>
+<tr>
+<td>Redes sociales</td>
+<td>Formatos que se publican, estilo de fotos, tono de los textos, hashtags fijos, CTA habituales</td>
+</tr>
+<tr>
+<td>Piezas anteriores</td>
+<td>Qué se repite (elementos fijos), qué funcionó, qué se descartó</td>
+</tr>
+<tr>
+<td>Manual existente (si hay)</td>
+<td>Reglas vigentes vs. reglas que ya no se cumplen</td>
+</tr>
+<tr>
+<td>Personas</td>
+<td>Quién aprueba, qué no se debe decir o mostrar, datos sensibles (precios, clientes)</td>
+</tr>
+</tbody>
+</table>
+<h2>Paso 2. Extraer valores del sitio</h2>
+<p>En la consola del navegador del sitio:</p>
+<pre><code class="language-js">// Variables CSS definidas en :root
+[...document.styleSheets].flatMap(s =&gt; { try { return [...s.cssRules]; } catch { return []; } })
+  .filter(r =&gt; r.selectorText === ':root')
+  .map(r =&gt; r.cssText).join('\n');
+
+// Fuentes efectivamente cargadas
+[...document.fonts].filter(f =&gt; f.status === 'loaded').map(f =&gt; `${f.family} ${f.weight}`);
+</code></pre>
+<p>Un agente de IA con acceso al navegador puede hacer este relevamiento completo y devolver una tabla de colores, fuentes, radios y componentes.</p>
+<h2>Paso 3. Decidir qué es oficial</h2>
+<ul>
+<li>Si hay logos viejos circulando en internet, <strong>declarar explícitamente cuáles son los vigentes</strong> y cuáles no se usan.</li>
+<li>Si el sitio y las redes usan colores distintos, decidir con la persona responsable cuál manda y documentarlo.</li>
+<li>Marcar lo que es nuevo y todavía no se comunica (funciones, productos) para que la IA no lo promocione antes de tiempo.</li>
+</ul>
+<h2>Paso 4. Inventario</h2>
+<table>
+<thead>
+<tr>
+<th>Activo</th>
+<th>Estado</th>
+<th>Archivo / valor</th>
+<th>Pendiente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logo horizontal</td>
+<td>Vigente / falta / viejo</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Logo vertical</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Logo compacto</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Paleta</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Tipografías</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fotos de referencia</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Plantillas</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Reglas</h2>
+<ul>
+<li><strong>Nunca inventar un activo que falta.</strong> Se deja el hueco marcado en el inventario.</li>
+<li>Si la marca depende de otra (un programa dentro de una radio, una submarca), relevar también la marca madre: suele haber reglas de convivencia (por ejemplo, "toda pieza lleva el logo compacto de la emisora, abajo y más chico").</li>
+</ul></article><p class="fuente">Fuente: <a href="references/01-relevamiento.md">references/01-relevamiento.md</a></p></section><section class="modulo" id="02-guia-marca-md"><article><h1>Módulo 2: La guía de marca (<code>marca.md</code>)</h1>
+<p>Objetivo: un archivo Markdown que una IA pueda leer por URL y aplicar sin ambigüedades. Plantilla completa en <code>templates/marca.md</code>.</p>
+<h2>Reglas de escritura</h2>
+<ul>
+<li><strong>Primera línea:</strong> "Usá solo la información de esta guía, no busques imágenes en internet." Evita que la IA traiga logos viejos o fotos de otros.</li>
+<li><strong>Resumen arriba</strong> (bloque <code>&gt;</code>): qué es la marca en dos líneas y, si hay campañas, que cada campaña hereda esta guía.</li>
+<li><strong>Links absolutos</strong> a la versión web, a este archivo y a la carpeta de logos.</li>
+<li><strong>Tablas para todo lo que tiene valores:</strong> datos básicos, logos, paleta, tipografías, formatos, plantillas.</li>
+<li><strong>Una idea por regla,</strong> con verbo: "Usar", "No usar", "Dejar libre".</li>
+<li><strong>Ejemplos concretos</strong> de frases en la sección de voz.</li>
+<li><strong>Sin adjetivos vagos</strong> ("moderno", "dinámico") si no van acompañados de un valor o de un ejemplo.</li>
+</ul>
+<h2>Secciones (en este orden)</h2>
+<ol>
+<li><strong>Datos básicos</strong> — tabla: nombre, sigla, qué es, público, sitio, contacto, horario o datos operativos, CTA principal y secundario con su link exacto, hashtags fijos (en orden).</li>
+<li><strong>Diferenciales</strong> (si es producto o servicio) — lista numerada. Marcar lo que <strong>no</strong> se debe comunicar todavía.</li>
+<li><strong>Eje de contenido</strong> — el problema o la idea a la que vuelve todo el contenido, en una frase.</li>
+<li><strong>Nombre y firma</strong> — cómo se escribe, forma corta (y cuándo se puede usar), dominio, variantes prohibidas.</li>
+<li><strong>Logo</strong> — tabla de archivos (versión, proporción, colores, sobre qué fondo), cuándo usar cada versión, reglas de uso, margen libre, combinaciones prohibidas, logos viejos que no se usan. Ver módulo 3.</li>
+<li><strong>Paleta</strong> — tabla con rol, HEX, variable CSS y uso. Colores con uso restringido (por ejemplo, "naranja solo para EN VIVO") explícitos.</li>
+<li><strong>Tipografías</strong> — rol, fuente y pesos, uso, respaldo (<code>font-family</code> completo) y qué hacer sin internet. Formas del sistema: radios, sombras, etiquetas.</li>
+<li><strong>Estilo de imagen</strong> — escenario, personas, luz, colores, qué no usar (bancos genéricos, marcas de terceros, textos legibles inventados).</li>
+<li><strong>Formatos de redes</strong> — tabla: formato, tamaño, logo a usar, zona segura. Ver módulo 5.</li>
+<li><strong>Voz y tono</strong> — registro (por ejemplo, rioplatense con voseo), personalidad, palabras prohibidas, formato de fechas y números, emojis, cierre de los posteos. Con 3 a 5 ejemplos reales.</li>
+<li><strong>Reglas de contenido</strong> — lo que nunca se muestra o se dice (precios, clientes, datos no confirmados), cantidad de CTA por pieza, dónde va el link.</li>
+<li><strong>Logos en imágenes generadas con IA</strong> — proceso, zonas libres y prompt base con prompt negativo. Ver módulo 6.</li>
+<li><strong>Plantillas de piezas</strong> — dónde están, reglas comunes y tabla de archivos con tamaño, campos (marcando opcionales) y uso. Ver módulo 5.</li>
+<li><strong>Campañas activas</strong> — tabla con concepto y link a cada <code>campana.md</code>.</li>
+<li><strong>Para asistentes de IA</strong> — 5 a 7 reglas numeradas que resumen lo innegociable: nombre y CTA exactos, voz, eje, qué no mostrar, logos nunca generados, leer la campaña activa, no inventar datos.</li>
+</ol>
+<p>Las secciones que no aplican se omiten (un programa de radio no tiene "diferenciales"; una marca sin plantillas no tiene la sección 13).</p>
+<h2>Marca con temporadas o versiones</h2>
+<p>Si la identidad cambia por temporada (T11, T12) o por año, el <code>marca.md</code> documenta la <strong>temporada vigente</strong> y lo dice en el título ("marca T11"). Las propuestas de temporada nueva viven en su propia carpeta de tema hasta que se activan.</p>
+<h2>Cómo validar</h2>
+<ul>
+<li>Pedirle a una IA que no conoce la marca que lea solo el <code>marca.md</code> por URL y genere un posteo, una placa y un prompt de imagen. Si pregunta algo que debería estar en la guía, o inventa un dato, falta información.</li>
+<li>Todos los HEX y nombres de fuentes coinciden con el sitio o con los archivos de diseño.</li>
+<li>Todos los links abren.</li>
+</ul></article><p class="fuente">Fuente: <a href="references/02-guia-marca-md.md">references/02-guia-marca-md.md</a></p></section><section class="modulo" id="03-logos"><article><h1>Módulo 3: Logos</h1>
+<p>Objetivo: que cualquier persona o sistema elija la versión correcta del logo sin preguntar, y que nunca se redibuje.</p>
+<h2>Versiones mínimas</h2>
+<table>
+<thead>
+<tr>
+<th>Versión</th>
+<th>Proporción típica</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Horizontal</strong></td>
+<td>3:1 a 4:1</td>
+<td>Piezas anchas: encabezados web, banners, portadas 16:9, firmas de mail, zócalos</td>
+</tr>
+<tr>
+<td><strong>Vertical</strong></td>
+<td>~1:1 a 1.5:1</td>
+<td>Piezas cuadradas y verticales: posts 1:1 y 4:5, historias, reels, placas finales</td>
+</tr>
+<tr>
+<td><strong>Compacta</strong> (símbolo o sigla)</td>
+<td>~1:1 a 1.7:1</td>
+<td>Espacios chicos: avatares, favicons, marcas de agua, firmas dentro de otras piezas</td>
+</tr>
+</tbody>
+</table>
+<p>Regla de cambio: si la versión horizontal queda por debajo de ~300 px de ancho, usar la compacta.</p>
+<h2>Variantes de color</h2>
+<table>
+<thead>
+<tr>
+<th>Variante</th>
+<th>Sobre qué fondo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Color sobre claro</td>
+<td>Blanco o fondos claros</td>
+</tr>
+<tr>
+<td>Blanco con acento de color</td>
+<td>Fondos oscuros</td>
+</tr>
+<tr>
+<td>Blanco pleno (monocromo)</td>
+<td>El color de marca, fotos y fondos con mucho detalle</td>
+</tr>
+<tr>
+<td>Negro pleno (si hace falta)</td>
+<td>Impresión a un color, fondos muy claros con poco contraste</td>
+</tr>
+</tbody>
+</table>
+<p>Documentar explícitamente las <strong>combinaciones prohibidas</strong> (por ejemplo, el símbolo verde sobre el fondo verde de marca).</p>
+<h2>Archivos</h2>
+<ul>
+<li>Nombre: <code>logo-&lt;marca&gt;-&lt;version&gt;[-&lt;color&gt;].svg</code> y <code>.png</code>.</li>
+<li><strong>SVG preferido</strong>, con textos convertidos a trazos (para que no dependan de fuentes instaladas).</li>
+<li><strong>PNG transparente</strong> de 1000 px de ancho como respaldo.</li>
+<li>Una carpeta <code>logos/</code> con <strong>solo los vigentes</strong>. Los históricos, si se conservan, van en otra carpeta y la guía dice que no se usan.</li>
+<li>URLs públicas estables, para que una IA o un servidor los pueda descargar.</li>
+</ul>
+<h2>Reglas de uso (copiar a la guía)</h2>
+<ul>
+<li>Usar los archivos tal cual: no redibujar, recolorear, deformar, rotar ni separar sus partes.</li>
+<li>Margen libre alrededor: al menos el alto de una letra de referencia del logo (documentar cuál).</li>
+<li>Posición habitual por formato (por ejemplo, "siempre arriba a la izquierda, apoyado en los márgenes seguros").</li>
+<li>Ningún texto ni foto debajo del logo.</li>
+<li>Si la marca convive con una marca madre, documentar cuál manda, tamaños relativos y posición de cada una.</li>
+<li><strong>Las herramientas de IA nunca generan el logo.</strong> Se deja el espacio y se superpone el archivo real (módulo 6).</li>
+</ul>
+<h2>Si el logo solo existe como imagen</h2>
+<ol>
+<li>Pedir el archivo original al diseñador o a la marca.</li>
+<li>Si no existe, vectorizarlo a partir de la mejor imagen disponible <strong>y hacerlo validar</strong> por la persona responsable antes de declararlo oficial.</li>
+<li>Nunca publicar como oficial un logo reconstruido sin validar.</li>
+</ol></article><p class="fuente">Fuente: <a href="references/03-logos.md">references/03-logos.md</a></p></section><section class="modulo" id="04-tema-y-tokens"><article><h1>Módulo 4: Tema y tokens de diseño</h1>
+<p>Objetivo: concentrar todo lo estético en variables, para cambiar la identidad de una temporada o campaña sin tocar las plantillas.</p>
+<h2>Dos capas</h2>
+<ol>
+<li><strong>Tema</strong> (<code>tema/tema.css</code> o <code>temas/&lt;temporada&gt;/tema.css</code>): colores, fuentes, pesos, fondos, brillos, botones, radios, sombras, logos e íconos. Es lo único que cambia entre temporadas.</li>
+<li><strong>Plantillas</strong> (<code>plantillas/*.html</code>): tamaño fijo, posiciones y tamaños. Solo usan variables del tema; no tienen colores ni fuentes escritos a mano.</li>
+</ol>
+<p>Plantilla de tema en <code>templates/tema.css</code>.</p>
+<h2>Nombres de variables</h2>
+<p>Usar roles, no colores: <code>--color-marca</code>, <code>--color-acento</code>, <code>--fondo-0</code>, <code>--texto</code>, <code>--texto-suave</code>, <code>--fuente-titulo</code>, <code>--fuente-texto</code>, <code>--radio</code>, <code>--sombra</code>. Así el mismo nombre sirve cuando el color cambia.</p>
+<p>Si la marca tiene sitio web, reutilizar los nombres de sus variables CSS y anotarlos en la tabla de paleta de la guía.</p>
+<h2>Imágenes del tema</h2>
+<p>Las rutas <code>url()</code> se resuelven relativas al archivo donde se <strong>declara la regla</strong>. Si se guarda <code>url("logo.svg")</code> en una variable y se usa desde la plantilla, el navegador puede buscarlo en la carpeta de la plantilla y no encontrarlo. Para evitarlo, declarar las imágenes en <strong>reglas del propio <code>tema.css</code></strong> y que las plantillas solo usen la clase:</p>
+<pre><code class="language-css">/* tema.css */
+.tema-logo { background: url(&quot;logo-blanco.svg&quot;) left top / contain no-repeat; }
+</code></pre>
+<pre><code class="language-html">&lt;!-- plantilla --&gt;
+&lt;div class=&quot;logo tema-logo&quot;&gt;&lt;/div&gt;
+</code></pre>
+<p>Alternativa: registrar las variables de imagen con <code>@property --logo { syntax: '&lt;url&gt;'; … }</code> al principio del tema. Funciona en algunas versiones del motor de render y no en otras: si se usa, verificar en el render real que las imágenes carguen.</p>
+<h2>Temporadas o versiones</h2>
+<pre><code>temas/
+  activo.css      una línea: @import url(&quot;t11/tema.css&quot;);
+  t11/            tema vigente
+  t12/            propuesta (misma estructura)
+</code></pre>
+<p>Para cambiar de temporada:
+1. Copiar la carpeta del tema vigente.
+2. Cambiar valores en <code>tema.css</code> (y regenerar fondos si son generados).
+3. Cambiar la línea de <code>activo.css</code>. Las plantillas no se tocan.
+4. Actualizar la guía (<code>marca.md</code>) con la temporada nueva.</p>
+<h2>Fuentes</h2>
+<ul>
+<li>Cargarlas desde el tema (<code>@import</code> de Google Fonts u otro servicio) con <code>display=block</code>, para que el render no capture la fuente de respaldo.</li>
+<li>Si el servidor que genera las piezas no tiene internet, instalar las fuentes en el sistema y quitar el <code>@import</code>.</li>
+<li>Documentar siempre la pila de respaldo completa.</li>
+</ul>
+<h2>Fondos generados</h2>
+<p>Si el fondo es un patrón generado (íconos, partículas, texturas), guardar la <strong>configuración</strong> (por ejemplo <code>deco.json</code> con paleta, íconos, densidad y brillo) y un script que lo regenere. Así una temporada nueva cambia el fondo editando datos, no a mano.</p></article><p class="fuente">Fuente: <a href="references/04-tema-y-tokens.md">references/04-tema-y-tokens.md</a></p></section><section class="modulo" id="05-formatos-y-plantillas"><article><h1>Módulo 5: Formatos, zonas seguras y plantillas HTML</h1>
+<p>Objetivo: piezas de tamaño fijo que se rellenan con datos y se convierten en imágenes de forma automática, siempre dentro de las zonas visibles de cada plataforma.</p>
+<h2>Formatos y zonas seguras de referencia</h2>
+<p>Verificar periódicamente: las plataformas cambian sus interfaces.</p>
+<table>
+<thead>
+<tr>
+<th>Formato</th>
+<th>Tamaño</th>
+<th>Zona segura</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Post vertical (feed Instagram / Facebook)</td>
+<td>1080 × 1350</td>
+<td>64 px a los costados, 48 px arriba y abajo</td>
+<td>La grilla del perfil muestra la portada recortada a 3:4</td>
+</tr>
+<tr>
+<td>Post cuadrado</td>
+<td>1080 × 1080</td>
+<td>64 px</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Historia</td>
+<td>1080 × 1920</td>
+<td>Libres 250 px arriba y 340 px abajo</td>
+<td>Interfaz de la app (perfil, respuesta)</td>
+</tr>
+<tr>
+<td>Portada de reel</td>
+<td>1080 × 1920</td>
+<td>Lo importante en la franja central de 1080 × 1440 (entre y=250 e y=1580 aprox.)</td>
+<td>La grilla del perfil recorta la portada</td>
+</tr>
+<tr>
+<td>Cierre de reel</td>
+<td>1080 × 1920</td>
+<td>Libres 250 px arriba y 420 px abajo</td>
+<td>Botones y texto del reel</td>
+</tr>
+<tr>
+<td>Portada de Facebook</td>
+<td>1640 × 624</td>
+<td>Lo importante en el área central de 1200 × 470; abajo a la izquierda solo foto</td>
+<td>Recorte móvil y foto de perfil</td>
+</tr>
+<tr>
+<td>Miniatura de YouTube</td>
+<td>1280 × 720</td>
+<td>Título para 5–6 palabras; abajo a la derecha libre</td>
+<td>Duración / "EN VIVO"</td>
+</tr>
+<tr>
+<td>Portada web / video 16:9</td>
+<td>1920 × 1080</td>
+<td>96 px a los costados, 54 px arriba y abajo</td>
+<td>Zona segura de título 16:9 (5 %)</td>
+</tr>
+<tr>
+<td>Imagen para link / nota</td>
+<td>1200 × 630 o 1200 × 675</td>
+<td>56 px</td>
+<td>Recortes de vistas previas</td>
+</tr>
+</tbody>
+</table>
+<p>Además: <strong>un solo CTA por pieza</strong>, y el link va en el texto del posteo o en la bio, no escrito en la imagen.</p>
+<h2>Reglas de las plantillas</h2>
+<ol>
+<li><strong>Un archivo HTML por pieza,</strong> de tamaño fijo, con el elemento raíz marcado <code>data-marco</code> (el render recorta por ahí).</li>
+<li><strong>Campos con <code>{{campo}}</code></strong>, nombres en minúsculas y sin espacios: <code>{{titulo}}</code>, <code>{{texto}}</code>, <code>{{etiqueta}}</code>, <code>{{cta}}</code>, <code>{{imagen}}</code>, <code>{{imagen_pos}}</code>.</li>
+<li><strong>Todos los campos tienen que llegar.</strong> Los opcionales llegan como <code>""</code> y, si están vacíos, se ocultan sin dejar hueco:
+   <code>css
+   [data-texto=""] { display: none; }</code>
+   (el campo se repite en un atributo <code>data-</code> para poder ocultarlo con CSS).</li>
+<li><strong>Valores escapados para HTML</strong> (<code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>"</code>) antes de reemplazar. El render lo hace.</li>
+<li><strong>Un campo puede aparecer varias veces</strong> (texto visible, copia invisible para medir, atributo): hay que reemplazar todas las apariciones.</li>
+<li><strong>Fotos:</strong> <code>{{imagen}}</code> es URL o data URL; <code>{{imagen_pos}}</code> es el <code>object-position</code> de CSS (<code>center 30%</code>; el segundo valor sube o baja el encuadre). Siempre <code>object-fit: cover</code>.</li>
+<li><strong>Textos largos:</strong> el título se achica solo hasta un mínimo legible en celular; como último recurso corta con "…". Si el texto <strong>no</strong> se puede cortar (un remate, un cierre), se achica con JavaScript hasta que entra.</li>
+<li><strong>Señal de listo:</strong> si la plantilla ajusta con JavaScript, al terminar marca <code>&lt;html data-listo&gt;</code>. El render espera ese atributo antes de capturar.</li>
+<li><strong>Sin datos prohibidos:</strong> si la marca no muestra precios, la plantilla no tiene campo ni espacio para precios.</li>
+<li><strong>Pie fijo:</strong> logo de la carpeta oficial y dominio o firma, según la guía.</li>
+</ol>
+<p>La plantilla <code>templates/pieza-base.html</code> implementa todas estas reglas.</p>
+<h2>Achicar texto sin JavaScript (opcional, avanzado)</h2>
+<p>Una copia invisible del texto mide su largo y CSS calcula el tamaño más grande que entra en el ancho y las líneas disponibles (con <code>container-type: inline-size</code>, <code>@property</code> de longitud y <code>-webkit-line-clamp</code>). Requiere Chromium 120 o posterior. Es útil cuando el render no puede ejecutar scripts; si puede, el ajuste con JavaScript es más simple.</p>
+<h2>Tabla de plantillas en la guía</h2>
+<p>Por cada plantilla, en <code>marca.md</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Tamaño</th>
+<th>Datos (* opcional)</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>placa.html</code></td>
+<td>1080 × 1350</td>
+<td><code>titulo</code>, <code>texto</code><em> (hasta 3 líneas), <code>etiqueta</code></em>, <code>cta</code>*, <code>imagen</code>, <code>imagen_pos</code></td>
+<td>Publicación única</td>
+</tr>
+</tbody>
+</table>
+<p>Incluir límites de líneas, qué pasa si un opcional falta y el link a la vista previa PNG.</p>
+<h2>Familias habituales</h2>
+<ul>
+<li><strong>Placa</strong> (publicación única) · <strong>Carrusel</strong> (portada con señal "Deslizá", láminas numeradas, cierre con CTA) · <strong>Historia</strong> · <strong>Portada de reel</strong> · <strong>Cierre de reel</strong> (color principal, logo, remate grande) · <strong>Portada de Facebook</strong> · <strong>Miniatura de YouTube</strong> · <strong>Imagen para nota o link</strong> · <strong>Meme</strong> (no institucional, con su propio estilo) · Variantes por cantidad de elementos (por ejemplo, portada con 1 a 4 notas: el render elige sola la variante).</li>
+</ul>
+<h2>Render (HTML → PNG)</h2>
+<ol>
+<li>Leer la plantilla, reemplazar <code>{{campo}}</code> con valores escapados (error si falta un campo).</li>
+<li>Abrir con Chromium (Playwright o Puppeteer) <strong>desde la carpeta de la plantilla</strong>, para que las rutas relativas al tema funcionen.</li>
+<li>Esperar <code>document.fonts.ready</code> y, si existe, el atributo <code>data-listo</code>.</li>
+<li>Capturar el elemento <code>[data-marco]</code> a tamaño real.</li>
+</ol>
+<p>Script listo en <code>templates/render.js</code>. Los datos de entrada van en un JSON por pieza o por lote (por ejemplo, un programa con sus notas).</p>
+<h2>Cómo validar</h2>
+<ul>
+<li>Rellenar cada plantilla con: textos cortos, textos al límite, textos excesivos, opcionales vacíos y fotos de distinta proporción.</li>
+<li>Ningún texto se desborda ni queda debajo del logo; ningún elemento importante cae fuera de la zona segura.</li>
+<li>Guardar las vistas previas en <code>ejemplos/</code> y enlazarlas desde la guía.</li>
+</ul></article><p class="fuente">Fuente: <a href="references/05-formatos-y-plantillas.md">references/05-formatos-y-plantillas.md</a></p></section><section class="modulo" id="06-imagenes-con-ia"><article><h1>Módulo 6: Imágenes generadas con IA</h1>
+<p>Objetivo: usar generadores de imágenes sin que aparezcan logos deformados, textos inventados o marcas ajenas.</p>
+<h2>Regla</h2>
+<p><strong>La IA genera solo la escena o el fondo.</strong> Nunca logos, textos, carteles, neones con nombres, pantallas con texto legible, menús legibles ni marcas de agua. Todo eso se superpone después con los archivos y las fuentes reales.</p>
+<h2>Proceso en cuatro pasos</h2>
+<ol>
+<li><strong>Generar la escena</strong> con el prompt base de la marca, dejando vacías las zonas donde van el logo y los textos (definidas por formato; por ejemplo, "arriba a la izquierda, un tercio del ancho y el 16 % del alto" para el logo y "una franja del 15 % del alto abajo" para el CTA).</li>
+<li><strong>Superponer el logo real</strong> de la carpeta oficial, eligiendo la variante según el fondo.</li>
+<li><strong>Agregar los textos</strong> con las fuentes de la marca (idealmente, usando la plantilla HTML con la imagen como campo <code>imagen</code>).</li>
+<li><strong>Si aparece un celular o una pantalla,</strong> generarla en blanco o fuera de foco y superponer después una captura real.</li>
+</ol>
+<h2>Prompt base (estructura)</h2>
+<p>Escribirlo en inglés (los generadores responden mejor) y con marcadores para lo que cambia:</p>
+<pre><code>Photorealistic image for a social media post, {formato} format. {escena}.
+Setting: {escenario de la marca: lugar, materiales, colores con HEX, luz}.
+Real colors, no heavy filters.
+
+Composition, mandatory: leave the {zona del logo} clean and uncluttered,
+and a calm area across the {zona del texto}. {regla de pantallas si aplica}.
+
+Do not include any text, letters, numbers, words, logos, signs, neon signs,
+readable screens, watermarks or brand names anywhere in the image.
+</code></pre>
+<p>Prompt negativo (si el generador lo admite):</p>
+<pre><code>text, letters, words, numbers, logo, brand, neon sign, signage, readable screen,
+readable menu, watermark, {lo que la marca no muestra: prices, etc.}
+</code></pre>
+<p>Para fondos abstractos o de estudio (por ejemplo, una estética de neón nocturno), el prompt describe la atmósfera, los colores con HEX y los elementos decorativos, con las mismas prohibiciones.</p>
+<h2>Documentar en la guía</h2>
+<ul>
+<li>Zonas libres por formato (una tabla).</li>
+<li>Prompt base y negativo completos, con los marcadores explicados.</li>
+<li>Ejemplos de <code>{escena}</code> que funcionaron.</li>
+<li>Qué hacer si el generador igual dibuja texto: regenerar, o cubrir la zona con un elemento de la plantilla; nunca publicar texto ilegible o inventado.</li>
+</ul>
+<h2>Personas reales</h2>
+<p>No generar personas reales identificables ni imitar a personas conocidas. Para testimonios o casos, usar fotos reales con autorización.</p></article><p class="fuente">Fuente: <a href="references/06-imagenes-con-ia.md">references/06-imagenes-con-ia.md</a></p></section><section class="modulo" id="07-campanas"><article><h1>Módulo 7: Campañas</h1>
+<p>Objetivo: que cada campaña tenga su identidad propia sin duplicar ni contradecir la guía institucional.</p>
+<h2>Principio de herencia</h2>
+<p>La campaña <strong>hereda todo</strong> de la guía de marca (logos, paleta, tipografías, voz, CTA, reglas de contenido, proceso de imágenes con IA). Su <code>campana.md</code> documenta <strong>solo lo que cambia o se suma</strong>. Si algo no figura en la campaña, vale la institucional.</p>
+<p>Plantilla en <code>templates/campana.md</code>.</p>
+<h2>Contenido de <code>campana.md</code></h2>
+<ol>
+<li>Primera línea: "Usá solo la información de esta guía, no busques imágenes en internet."</li>
+<li>Título: <code>&lt;Marca&gt; — Campaña &lt;nombre&gt;: "&lt;concepto&gt;"</code>.</li>
+<li>Bloque de herencia con links a la guía institucional, a la versión web de la campaña y a este archivo.</li>
+<li><strong>Concepto:</strong> la idea en una frase y de dónde sale el humor o la emoción.</li>
+<li><strong>Plan:</strong> tabla de piezas en orden, con su objetivo. Indicar qué piezas usan la estética institucional y cuáles la de campaña.</li>
+<li><strong>CTA de la campaña</strong> (y en qué piezas se suma el secundario).</li>
+<li><strong>Qué cambia:</strong> paleta de campaña (con roles y "solo para…"), tipografía o tratamiento especial, estilo de imagen, eslogan fijo.</li>
+<li><strong>Plantillas propias</strong> de la campaña (tabla igual a la de la guía).</li>
+<li><strong>Prompt base de campaña</strong> si las imágenes cambian.</li>
+<li><strong>Fechas</strong> de vigencia, si las hay.</li>
+</ol>
+<h2>Ubicación</h2>
+<pre><code>marca/campanas/&lt;nombre&gt;/
+  campana.md
+  index.html
+  referencias/     material de referencia (fotogramas, bocetos)
+</code></pre>
+<p>Agregar la campaña a la tabla "Campañas activas" de <code>marca.md</code>, al directorio (<code>index.html</code>) y al <code>llms.txt</code>.</p>
+<h2>Al terminar la campaña</h2>
+<p>Moverla a "Campañas anteriores" en la guía (o quitarla del índice) para que las IAs no la sigan aplicando.</p></article><p class="fuente">Fuente: <a href="references/07-campanas.md">references/07-campanas.md</a></p></section><section class="modulo" id="08-publicacion-y-directorio"><article><h1>Módulo 8: Publicación, directorio y automatización</h1>
+<p>Objetivo: que la guía sea accesible por URL para personas e IAs, en un solo lugar, y que las piezas se puedan generar desde un servidor.</p>
+<h2>Dónde publicar</h2>
+<p>Un repositorio Git con un sitio estático. Opciones habituales: GitHub Pages, GitLab Pages, Netlify, Cloudflare Pages.</p>
+<ul>
+<li>Público si la marca lo permite (lo más simple para que cualquier IA lo lea). Privado si hay información confidencial; en ese caso, las IAs reciben los archivos por otra vía.</li>
+<li>En GitHub Pages, agregar un archivo vacío <code>.nojekyll</code> para que los <code>.md</code> se sirvan tal cual.</li>
+<li>Nunca publicar tokens, contraseñas, precios internos ni datos de clientes.</li>
+</ul>
+<h2>Estructura del sitio</h2>
+<pre><code>/
+├── index.html          Directorio de marcas
+├── llms.txt            Índice para IAs
+├── .nojekyll
+├── &lt;marca&gt;/
+│   ├── index.html      Guía web
+│   ├── marca.md        Guía para IAs
+│   ├── logos/ plantillas/ ejemplos/ tema/ herramientas/
+│   └── campanas/&lt;nombre&gt;/ (campana.md + index.html)
+</code></pre>
+<h2>La guía web (<code>index.html</code> de cada marca)</h2>
+<p>Misma información que <code>marca.md</code>, pensada para personas: muestras de color clicables (copiar HEX), logos con botón de descarga, tipografías de ejemplo, vistas previas de plantillas, y un link visible al <code>marca.md</code> "para asistentes de IA". Puede generarse desde el <code>.md</code> o mantenerse a mano; si se mantiene a mano, <strong>el <code>.md</code> manda</strong> y se actualizan los dos juntos.</p>
+<h2>El directorio (<code>index.html</code> raíz)</h2>
+<p>Una tarjeta por marca con: nombre, una línea de descripción y links a la guía web, al <code>marca.md</code> y a las campañas activas. Al pie: "Para IA: llms.txt".</p>
+<h2><code>llms.txt</code></h2>
+<p>Formato del estándar llms.txt: título, resumen en bloque <code>&gt;</code>, y secciones con listas de links con descripción.</p>
+<pre><code class="language-markdown"># &lt;Nombre del directorio&gt;
+
+&gt; Guías de marca en Markdown para asistentes de IA. Cada marca tiene su marca.md con nombre, logo, colores, tipografía y voz.
+
+## Marcas
+
+- [&lt;Marca&gt;](https://&lt;sitio&gt;/&lt;marca&gt;/marca.md): &lt;qué es, en una línea&gt;
+- [&lt;Marca&gt; · Campaña &lt;nombre&gt;](https://&lt;sitio&gt;/&lt;marca&gt;/campanas/&lt;nombre&gt;/campana.md): &quot;&lt;concepto&gt;&quot;. Hereda la guía institucional y documenta solo lo que cambia.
+
+## Plantillas
+
+- [&lt;Marca&gt; · &lt;Plantilla&gt;](https://&lt;sitio&gt;/&lt;marca&gt;/plantillas/&lt;archivo&gt;.html): &lt;tamaño&gt;. Datos: `campo`, `campo`*. Vista previa: &lt;url png&gt;.
+</code></pre>
+<p>Plantilla en <code>templates/llms.txt</code>.</p>
+<h2>Cómo se le pasa la marca a una IA</h2>
+<ul>
+<li><strong>Con acceso web:</strong> "Leé https://<sitio>/<marca>/marca.md y hacé <pieza>". O el <code>llms.txt</code> para que elija la marca.</li>
+<li><strong>Sin acceso web:</strong> adjuntar el <code>marca.md</code> (y el <code>campana.md</code> si corresponde) y los logos.</li>
+<li><strong>Asistentes con instrucciones fijas</strong> (proyectos, Gems, GPTs): pegar el <code>marca.md</code> en las instrucciones o subirlo como archivo de conocimiento.</li>
+</ul>
+<h2>Generación automática de piezas</h2>
+<ol>
+<li>Un servidor con Node y Chromium (<code>npm i playwright &amp;&amp; npx playwright install chromium</code>).</li>
+<li>Un JSON con los datos de la pieza o del lote.</li>
+<li><code>node herramientas/render.js datos.json salida/</code> (ver <code>templates/render.js</code>).</li>
+<li>Opcional: un flujo programado (cron, plataforma de automatización) que arme el JSON desde una planilla o un formulario y publique o envíe los PNG.</li>
+</ol>
+<h2>Versionado</h2>
+<ul>
+<li>Cada cambio de guía o plantilla, un commit con mensaje claro.</li>
+<li>Las temporadas o versiones nuevas se proponen en su carpeta y se activan cambiando una línea (módulo 4).</li>
+<li>Regenerar las vistas previas de <code>ejemplos/</code> cuando cambia una plantilla.</li>
+</ul></article><p class="fuente">Fuente: <a href="references/08-publicacion-y-directorio.md">references/08-publicacion-y-directorio.md</a></p></section><section class="modulo" id="09-checklist-y-errores"><article><h1>Módulo 9: Checklist y errores frecuentes</h1>
+<h2>Checklist de la guía</h2>
+<ul>
+<li>[ ] Primera línea "Usá solo la información de esta guía…"</li>
+<li>[ ] Datos básicos con CTA y links exactos</li>
+<li>[ ] Nombre: forma correcta, forma corta y variantes prohibidas</li>
+<li>[ ] Logos vigentes listados, con versión por formato y fondo; logos viejos declarados como no vigentes</li>
+<li>[ ] Paleta con rol, HEX, variable y uso; colores restringidos explícitos</li>
+<li>[ ] Tipografías con pesos y respaldo</li>
+<li>[ ] Formatos con zona segura</li>
+<li>[ ] Voz con ejemplos reales y palabras prohibidas</li>
+<li>[ ] Reglas de contenido (qué no se muestra)</li>
+<li>[ ] Proceso de imágenes con IA con prompt base y negativo</li>
+<li>[ ] Sección "Para asistentes de IA"</li>
+<li>[ ] Todos los links abren</li>
+</ul>
+<h2>Checklist de cada plantilla</h2>
+<ul>
+<li>[ ] Tamaño fijo y <code>data-marco</code> en el elemento raíz</li>
+<li>[ ] Todos los colores y fuentes salen del tema</li>
+<li>[ ] Campos documentados; opcionales vacíos se ocultan sin hueco</li>
+<li>[ ] Textos largos se achican; nada se desborda ni pisa el logo</li>
+<li>[ ] Zonas seguras respetadas</li>
+<li>[ ] <code>data-listo</code> si ajusta con JavaScript</li>
+<li>[ ] Vista previa PNG generada y enlazada</li>
+</ul>
+<h2>Errores frecuentes</h2>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Causa</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La IA usa un logo viejo o inventado</td>
+<td>La guía no declara los vigentes, o la IA buscó en internet</td>
+<td>Primera línea de la guía + lista de logos vigentes + "nunca generar el logo"</td>
+</tr>
+<tr>
+<td>Logos o textos deformes en imágenes generadas</td>
+<td>Se pidió a la IA que los dibuje</td>
+<td>Generar solo la escena con zonas libres y superponer los reales</td>
+</tr>
+<tr>
+<td>Colores "parecidos" pero distintos en cada pieza</td>
+<td>La guía describe colores con palabras</td>
+<td>HEX exactos con rol</td>
+</tr>
+<tr>
+<td>Captura con la fuente de respaldo</td>
+<td>No se esperó la carga de fuentes</td>
+<td><code>display=block</code> + esperar <code>document.fonts.ready</code></td>
+</tr>
+<tr>
+<td>Captura con el texto sin ajustar</td>
+<td>No se esperó el script</td>
+<td>Esperar <code>data-listo</code></td>
+</tr>
+<tr>
+<td>Hueco vacío en la pieza</td>
+<td>Campo opcional vacío sin regla CSS</td>
+<td>Ocultar con <code>[data-campo=""] { display:none }</code></td>
+</tr>
+<tr>
+<td><code>{{campo}}</code> visible en la imagen</td>
+<td>El campo aparece varias veces y se reemplazó una</td>
+<td>Reemplazar todas las apariciones (el render falla si falta un dato)</td>
+</tr>
+<tr>
+<td>Caracteres raros o HTML roto</td>
+<td>Valores sin escapar</td>
+<td>Escapar <code>&amp; &lt; &gt; "</code></td>
+</tr>
+<tr>
+<td>Rutas del tema rotas</td>
+<td><code>url()</code> en variables resueltas desde la plantilla</td>
+<td>Registrar con <code>@property … '&lt;url&gt;'</code></td>
+</tr>
+<tr>
+<td>Fotos con cabezas cortadas</td>
+<td>Encuadre por defecto</td>
+<td>Ajustar <code>imagen_pos</code> (<code>center 20%</code>)</td>
+</tr>
+<tr>
+<td>Contenido tapado por la interfaz de la app</td>
+<td>Sin zona segura</td>
+<td>Tabla de formatos y zonas seguras</td>
+</tr>
+<tr>
+<td>La IA aplica una campaña terminada</td>
+<td>Sigue listada como activa</td>
+<td>Moverla a anteriores y sacarla del <code>llms.txt</code></td>
+</tr>
+<tr>
+<td>Precios o clientes en una pieza</td>
+<td>La regla no estaba escrita, o la plantilla tenía espacio para eso</td>
+<td>Regla explícita + plantilla sin campo</td>
+</tr>
+</tbody>
+</table></article><p class="fuente">Fuente: <a href="references/09-checklist-y-errores.md">references/09-checklist-y-errores.md</a></p></section><section class="modulo" id="archivos"><article><h1>Plantillas y ejemplos</h1><ul><li><a href="templates/campana.md">templates/campana.md</a></li><li><a href="templates/llms.txt">templates/llms.txt</a></li><li><a href="templates/marca.md">templates/marca.md</a></li><li><a href="templates/pieza-base.html">templates/pieza-base.html</a></li><li><a href="templates/render.js">templates/render.js</a></li><li><a href="templates/tema.css">templates/tema.css</a></li></ul></article></section>
+<footer>Versión 1.0.0 · Formato abierto Agent Skills (SKILL.md) · Para IA: <a href="https://agucorrea.github.io/skills/llms.txt">llms.txt</a></footer>
+</div></body></html>

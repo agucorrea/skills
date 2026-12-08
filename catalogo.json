@@ -1,0 +1,23 @@
+{
+  "titulo": "Skills de marketing",
+  "descripcion": "Skills en formato abierto SKILL.md para asistentes de IA: guías prácticas paso a paso, generales y reutilizables.",
+  "autor": "Agu",
+  "url_base": "https://agucorrea.github.io/skills",
+  "repo": "https://github.com/agucorrea/skills",
+  "skills": [
+    {
+      "slug": "marketing-hard-embudo",
+      "nombre": "Marketing Hard: embudo de conversión",
+      "resumen": "Configurar el embudo de conversión completo con datos trazables de punta a punta: tracking web (GTM, GA4), Meta Pixel y API de Conversiones, Google Ads, CRM, públicos y remarketing, informes y automatizaciones.",
+      "version": "1.0.0",
+      "etiquetas": ["analítica", "tracking", "GTM", "GA4", "Meta Ads", "Google Ads", "CRM", "remarketing"]
+    },
+    {
+      "slug": "sistema-de-marca",
+      "nombre": "Sistema de marca para personas y para IAs",
+      "resumen": "Crear y mantener el sistema de diseño de una marca: guía en Markdown y web, logos, paleta, tipografías, voz, formatos con zonas seguras, plantillas HTML con render automático, imágenes con IA sin logos inventados, campañas que heredan y directorio con llms.txt.",
+      "version": "1.0.0",
+      "etiquetas": ["marca", "design system", "plantillas", "redes sociales", "imágenes con IA", "llms.txt"]
+    }
+  ]
+}
