@@ -4,30 +4,30 @@
 
 ## Skills
 
-- [Marketing Hard: embudo de conversión](https://agucorrea.github.io/skills/marketing-hard-embudo/SKILL.md): Configurar el embudo de conversión completo con datos trazables de punta a punta: tracking web (GTM, GA4), Meta Pixel y API de Conversiones, Google Ads, CRM, públicos y remarketing, informes y automatizaciones.
-- [Sistema de marca para personas y para IAs](https://agucorrea.github.io/skills/sistema-de-marca/SKILL.md): Crear y mantener el sistema de diseño de una marca: guía en Markdown y web, logos, paleta, tipografías, voz, formatos con zonas seguras, plantillas HTML con render automático, imágenes con IA sin logos inventados, campañas que heredan y directorio con llms.txt.
+- [Marketing Hard](https://agucorrea.github.io/skills/marketing-hard-embudo/SKILL.md): Configurar el embudo de conversión completo con datos trazables de punta a punta: tracking web (GTM, GA4), Meta Pixel y API de Conversiones, Google Ads, CRM, públicos y remarketing, informes y automatizaciones.
+- [Design System: sistema de marcas para IAs](https://agucorrea.github.io/skills/sistema-de-marca/SKILL.md): Crear y mantener el sistema de diseño de una marca: guía en Markdown y web, logos, paleta, tipografías, voz, formatos con zonas seguras, plantillas HTML con render automático, imágenes con IA sin logos inventados, campañas que heredan y directorio con llms.txt.
 
 ## Módulos
 
-- [Marketing Hard: embudo de conversión · Módulo 1: Diagnóstico y plan de medición (Fase 0)](https://agucorrea.github.io/skills/marketing-hard-embudo/references/01-diagnostico-plan-medicion.md)
-- [Marketing Hard: embudo de conversión · Módulo 2: Cuentas, accesos, vínculos y objetivos (Fase 1)](https://agucorrea.github.io/skills/marketing-hard-embudo/references/02-cuentas-accesos.md)
-- [Marketing Hard: embudo de conversión · Módulo 3: Tracking web y privacidad con GTM (Fase 2)](https://agucorrea.github.io/skills/marketing-hard-embudo/references/03-tracking-gtm.md)
-- [Marketing Hard: embudo de conversión · Módulo 4: CRM, origen del lead y conversiones offline (Fase 3)](https://agucorrea.github.io/skills/marketing-hard-embudo/references/04-crm-conversiones-offline.md)
-- [Marketing Hard: embudo de conversión · Módulo 5: Públicos y remarketing (Fase 4)](https://agucorrea.github.io/skills/marketing-hard-embudo/references/05-publicos-remarketing.md)
-- [Marketing Hard: embudo de conversión · Módulo 6: Reportes y BI (Fase 5)](https://agucorrea.github.io/skills/marketing-hard-embudo/references/06-reportes-bi.md)
-- [Marketing Hard: embudo de conversión · Módulo 7: Automatizaciones y ETL (Fase 6)](https://agucorrea.github.io/skills/marketing-hard-embudo/references/07-automatizaciones-etl.md)
-- [Marketing Hard: embudo de conversión · Módulo 8: Errores frecuentes y control (Fase 7)](https://agucorrea.github.io/skills/marketing-hard-embudo/references/08-errores-checklist.md)
-- [Sistema de marca para personas y para IAs · Módulo 1: Relevamiento](https://agucorrea.github.io/skills/sistema-de-marca/references/01-relevamiento.md)
-- [Sistema de marca para personas y para IAs · Módulo 2: La guía de marca (`marca.md`)](https://agucorrea.github.io/skills/sistema-de-marca/references/02-guia-marca-md.md)
-- [Sistema de marca para personas y para IAs · Módulo 3: Logos](https://agucorrea.github.io/skills/sistema-de-marca/references/03-logos.md)
-- [Sistema de marca para personas y para IAs · Módulo 4: Tema y tokens de diseño](https://agucorrea.github.io/skills/sistema-de-marca/references/04-tema-y-tokens.md)
-- [Sistema de marca para personas y para IAs · Módulo 5: Formatos, zonas seguras y plantillas HTML](https://agucorrea.github.io/skills/sistema-de-marca/references/05-formatos-y-plantillas.md)
-- [Sistema de marca para personas y para IAs · Módulo 6: Imágenes generadas con IA](https://agucorrea.github.io/skills/sistema-de-marca/references/06-imagenes-con-ia.md)
-- [Sistema de marca para personas y para IAs · Módulo 7: Campañas](https://agucorrea.github.io/skills/sistema-de-marca/references/07-campanas.md)
-- [Sistema de marca para personas y para IAs · Módulo 8: Publicación, directorio y automatización](https://agucorrea.github.io/skills/sistema-de-marca/references/08-publicacion-y-directorio.md)
-- [Sistema de marca para personas y para IAs · Módulo 9: Checklist y errores frecuentes](https://agucorrea.github.io/skills/sistema-de-marca/references/09-checklist-y-errores.md)
+- [Marketing Hard · Módulo 1: Diagnóstico y plan de medición (Fase 0)](https://agucorrea.github.io/skills/marketing-hard-embudo/references/01-diagnostico-plan-medicion.md)
+- [Marketing Hard · Módulo 2: Cuentas, accesos, vínculos y objetivos (Fase 1)](https://agucorrea.github.io/skills/marketing-hard-embudo/references/02-cuentas-accesos.md)
+- [Marketing Hard · Módulo 3: Tracking web y privacidad con GTM (Fase 2)](https://agucorrea.github.io/skills/marketing-hard-embudo/references/03-tracking-gtm.md)
+- [Marketing Hard · Módulo 4: CRM, origen del lead y conversiones offline (Fase 3)](https://agucorrea.github.io/skills/marketing-hard-embudo/references/04-crm-conversiones-offline.md)
+- [Marketing Hard · Módulo 5: Públicos y remarketing (Fase 4)](https://agucorrea.github.io/skills/marketing-hard-embudo/references/05-publicos-remarketing.md)
+- [Marketing Hard · Módulo 6: Reportes y BI (Fase 5)](https://agucorrea.github.io/skills/marketing-hard-embudo/references/06-reportes-bi.md)
+- [Marketing Hard · Módulo 7: Automatizaciones y ETL (Fase 6)](https://agucorrea.github.io/skills/marketing-hard-embudo/references/07-automatizaciones-etl.md)
+- [Marketing Hard · Módulo 8: Errores frecuentes y control (Fase 7)](https://agucorrea.github.io/skills/marketing-hard-embudo/references/08-errores-checklist.md)
+- [Design System: sistema de marcas para IAs · Módulo 1: Relevamiento](https://agucorrea.github.io/skills/sistema-de-marca/references/01-relevamiento.md)
+- [Design System: sistema de marcas para IAs · Módulo 2: La guía de marca (`marca.md`)](https://agucorrea.github.io/skills/sistema-de-marca/references/02-guia-marca-md.md)
+- [Design System: sistema de marcas para IAs · Módulo 3: Logos](https://agucorrea.github.io/skills/sistema-de-marca/references/03-logos.md)
+- [Design System: sistema de marcas para IAs · Módulo 4: Tema y tokens de diseño](https://agucorrea.github.io/skills/sistema-de-marca/references/04-tema-y-tokens.md)
+- [Design System: sistema de marcas para IAs · Módulo 5: Formatos, zonas seguras y plantillas HTML](https://agucorrea.github.io/skills/sistema-de-marca/references/05-formatos-y-plantillas.md)
+- [Design System: sistema de marcas para IAs · Módulo 6: Imágenes generadas con IA](https://agucorrea.github.io/skills/sistema-de-marca/references/06-imagenes-con-ia.md)
+- [Design System: sistema de marcas para IAs · Módulo 7: Campañas](https://agucorrea.github.io/skills/sistema-de-marca/references/07-campanas.md)
+- [Design System: sistema de marcas para IAs · Módulo 8: Publicación, directorio y automatización](https://agucorrea.github.io/skills/sistema-de-marca/references/08-publicacion-y-directorio.md)
+- [Design System: sistema de marcas para IAs · Módulo 9: Checklist y errores frecuentes](https://agucorrea.github.io/skills/sistema-de-marca/references/09-checklist-y-errores.md)
 
 ## Descargas
 
-- [Marketing Hard: embudo de conversión · .zip](https://agucorrea.github.io/skills/descargas/marketing-hard-embudo.zip): carpeta del skill lista para copiar en el directorio de skills de cualquier herramienta compatible
-- [Sistema de marca para personas y para IAs · .zip](https://agucorrea.github.io/skills/descargas/sistema-de-marca.zip): carpeta del skill lista para copiar en el directorio de skills de cualquier herramienta compatible
+- [Marketing Hard · .zip](https://agucorrea.github.io/skills/descargas/marketing-hard-embudo.zip): carpeta del skill lista para copiar en el directorio de skills de cualquier herramienta compatible
+- [Design System: sistema de marcas para IAs · .zip](https://agucorrea.github.io/skills/descargas/sistema-de-marca.zip): carpeta del skill lista para copiar en el directorio de skills de cualquier herramienta compatible

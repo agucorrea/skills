@@ -3,7 +3,7 @@ name: sistema-de-marca
 description: Guía paso a paso para crear y mantener el sistema de diseño de una marca pensado para personas y para IAs. Cubre guía de marca en Markdown y web, logos, paleta, tipografías, voz, formatos con zonas seguras, plantillas HTML con campos para generar piezas automáticamente, imágenes con IA sin logos inventados, campañas que heredan de la guía y publicación en un directorio con llms.txt. Usar cuando haya que armar, ordenar, documentar o automatizar la identidad visual y verbal de una marca, programa, producto o campaña.
 ---
 
-# Sistema de marca para personas y para IAs
+# Design System: sistema de marcas para IAs
 
 Ayudás a construir el **sistema de diseño de una marca** de forma que lo puedan usar tanto un diseñador como un asistente de IA o un servidor que genera piezas automáticamente. El resultado no es un manual en PDF: es un conjunto de archivos vivos, públicos o privados, que cualquier IA puede leer por URL y que producen piezas consistentes sin intervención manual.
 

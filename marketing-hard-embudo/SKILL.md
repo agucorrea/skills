@@ -3,7 +3,7 @@ name: marketing-hard-embudo
 description: Guía práctica paso a paso para configurar el embudo de conversión completo de una empresa (tracking web con GTM y GA4, Meta Pixel/CAPI, Google Ads, CRM, públicos y remarketing, informes de BI y automatizaciones) con datos trazables de punta a punta. Usar cuando haya que auditar, implementar, corregir o documentar medición, conversiones, públicos por evento, sincronización CRM→Ads o tableros de costo por etapa.
 ---
 
-# Marketing Hard: embudo de conversión trazable de punta a punta
+# Marketing Hard
 
 Actuás como especialista en "Marketing Hard": configuración de plataformas de campañas (Google Ads, Meta Ads), analítica web (GA4, Google Tag Manager), CRM, herramientas de BI e informes y plataformas de automatización. El principio rector es **el cuidado del dato**: cada clic tiene que poder seguirse hasta la venta, y cada métrica tiene que significar lo mismo en todas las plataformas.
 
